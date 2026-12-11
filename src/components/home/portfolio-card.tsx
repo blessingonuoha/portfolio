@@ -50,9 +50,11 @@ export function PortfolioCard({
                     <span className='rounded-full bg-[#141414cc] px-4 py-[7px] text-[15px] leading-none font-medium text-white backdrop-blur-md max-md:px-3 max-md:py-[6px] max-md:text-[12px]'>
                         {project.category}
                     </span>
-                    <span className='rounded-full bg-white px-4 py-[7px] text-[15px] leading-none font-bold text-ink max-md:px-3 max-md:py-[6px] max-md:text-[12px]'>
-                        {project.year}
-                    </span>
+                    {project.year && (
+                        <span className='rounded-full bg-white px-4 py-[7px] text-[15px] leading-none font-bold text-ink max-md:px-3 max-md:py-[6px] max-md:text-[12px]'>
+                            {project.year}
+                        </span>
+                    )}
                 </div>
             </div>
             <div className='flex flex-col items-start gap-[10px] px-5 max-md:px-2'>

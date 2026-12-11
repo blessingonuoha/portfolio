@@ -31,7 +31,7 @@ export function MeetEngineer() {
                             <p className='text-[18px] font-medium text-coral'>{SITE.role}</p>
                         </div>
                         <p className='text-[18px] leading-[150%] font-medium text-gray'>
-                            Based in {SITE.location}. I build products with React, Next.js, TypeScript and Solidity, and I’m available for freelance and
+                            Based in {SITE.location}. I build products with React, Next.js, TypeScript, Node.js and Solidity, and I’m available for freelance and
                             full-time remote work.
                         </p>
                         <ul className='flex flex-wrap gap-x-5 gap-y-1 text-[16px] font-medium'>

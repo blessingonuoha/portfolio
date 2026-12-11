@@ -22,11 +22,11 @@ const siteUrl = "https://portfolio.blessingonuoha.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Blessing Onuoha — Frontend & Web3 Engineer",
+    default: "Blessing Onuoha — Product Engineer",
     template: "%s · Blessing Onuoha",
   },
   description:
-    "Portfolio of Blessing Onuoha, a frontend & web3 engineer building fast, accessible production web apps with React, Next.js, TypeScript and Solidity.",
+    "Portfolio of Blessing Onuoha, a product engineer building fast, accessible production web apps — fintech, proptech, SaaS and Web3 — with React, Next.js, TypeScript and Node.js.",
   keywords: [
     "frontend engineer",
     "web3 engineer",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "portfolio",
   ],
   openGraph: {
-    title: "Blessing Onuoha — Frontend & Web3 Engineer",
+    title: "Blessing Onuoha — Product Engineer",
     description:
       "Building fast, accessible production web apps with React, Next.js, TypeScript and Solidity.",
     url: siteUrl,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blessing Onuoha — Frontend & Web3 Engineer",
+    title: "Blessing Onuoha — Product Engineer",
     description: "Frontend & web3 engineer building fast, accessible web apps.",
   },
 };

@@ -23,7 +23,7 @@ export const FAQS: FaqItem[] = [
     },
     {
         question: 'Can you join an existing codebase or team?',
-        answer: 'Yes. I can pick up an existing project, read it before changing it, and follow the conventions already in place. I am used to working with Git workflows, code review, CI and SCRUM-style processes.',
+        answer: 'Yes. I can pick up an existing project, read it before changing it, and follow the conventions already in place. I am used to Git workflows, code review and setting frontend standards — clear interface contracts, component reuse and documentation.',
     },
     {
         question: 'Do you offer support after launch?',

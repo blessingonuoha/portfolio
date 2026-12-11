@@ -8,11 +8,11 @@ const POINTS = [
     },
     {
         title: 'Web3 fluency',
-        body: 'Solidity and wallet-connected UIs, with security audits that cut contract vulnerabilities by 98%.',
+        body: 'Solidity and wallet-connected UIs, with security work that cut smart-contract vulnerabilities by 98%.',
     },
     {
         title: 'Product thinking',
-        body: 'Onboarding and retention work that helped drive 75% user growth on Jamit.',
+        body: 'Production products that increased user acquisition by 75% and revenue by 65%.',
     },
     {
         title: 'Clear communication',
@@ -45,8 +45,8 @@ export function WhyChooseMe() {
                             <h2 className='section-title block'>Engineering with care for the people using it</h2>
                         </div>
                         <p className='section-description mb-12 max-w-[610px] max-[992px]:max-w-full max-[768px]:mb-[30px]'>
-                            I’m a Frontend &amp; Web3 Engineer with 3+ years of experience shipping 25+ products. I pair strong fundamentals with a taste for
-                            polish, and I stay close to the outcome: faster pages, safer contracts, happier users.
+                            I’m a Product Engineer with 3+ years building high-scale fintech, proptech, SaaS and Web3 applications. I pair strong fundamentals with a
+                            taste for polish, and I stay close to the outcome: faster pages, safer contracts, happier users.
                         </p>
                         <div className='mb-12 grid grid-cols-2 gap-8 max-[992px]:gap-x-[60px] max-[992px]:gap-y-5 max-[768px]:mb-[30px] max-[480px]:grid-cols-1 max-[480px]:gap-4'>
                             {POINTS.map((p) => (

@@ -38,12 +38,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     const next = PROJECTS[(index + 1) % PROJECTS.length];
     const images = project.images ?? [];
     const [hero, ...screens] = images;
-    const liveHost = project.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const liveHost = project.href?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-    const info = [
-        { label: 'Year', value: project.year },
+    const info: { label: string; value: string; href?: string }[] = [
+        ...(project.year ? [{ label: 'Year', value: project.year }] : []),
         { label: 'Category', value: project.category },
-        { label: 'Website', value: liveHost, href: project.href },
+        ...(project.href && liveHost ? [{ label: 'Website', value: liveHost, href: project.href }] : []),
     ];
 
     return (
@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 description={project.description}
                 titleClassName='!text-[80px] !tracking-[-1.6px] max-[992px]:!text-[48px] max-[768px]:!text-[38px] max-[480px]:!text-[28px] max-[480px]:!tracking-[-0.5px]'
                 belowDescription={
-                    <dl className='mt-12 flex items-stretch justify-between rounded-[12px] bg-soft px-12 py-8 max-[992px]:mt-[30px] max-[992px]:flex-wrap max-[992px]:gap-[10px] max-[992px]:rounded-[10px] max-[992px]:p-[15px] max-[768px]:gap-y-4'>
+                    <dl className={`mt-12 flex items-stretch ${info.length < 2 ? 'justify-center' : 'justify-between'} rounded-[12px] bg-soft px-12 py-8 max-[992px]:mt-[30px] max-[992px]:flex-wrap max-[992px]:gap-[10px] max-[992px]:rounded-[10px] max-[992px]:p-[15px] max-[768px]:gap-y-4`}>
                         {info.map((item, i) => (
                             <Fragment key={item.label}>
                                 {i > 0 && <div aria-hidden className='h-[78px] w-px self-center bg-gray max-[768px]:hidden' />}
@@ -108,11 +108,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                                 About The Project
                             </h3>
                             <p className='mb-4 text-[18px] leading-[160%] text-gray'>{project.description}</p>
-                            <div className='mt-6'>
-                                <SiteButton href={project.href} variant='dark' arrow>
-                                    Visit Live Site
-                                </SiteButton>
-                            </div>
+                            {project.href && (
+                                <div className='mt-6'>
+                                    <SiteButton href={project.href} variant='dark' arrow>
+                                        Visit Live Site
+                                    </SiteButton>
+                                </div>
+                            )}
 
                             <h3 className='mt-[50px] mb-4 text-[33px] leading-[150%] font-bold tracking-[-0.66px] text-ink max-[992px]:mt-5 max-[768px]:mt-4 max-[768px]:text-[26px] max-[480px]:mb-[10px] max-[480px]:text-[22px]'>
                                 Stack

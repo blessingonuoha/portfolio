@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AboutBanner } from '@/components/about/about-banner';
+import { ExperienceTimeline } from '@/components/about/experience-timeline';
 import { MeetEngineer } from '@/components/about/meet-engineer';
 import { WhyChooseMe } from '@/components/about/why-choose-me';
 import { PartnersTicker } from '@/components/home/partners-ticker';
@@ -10,7 +11,7 @@ import { SectionHeader } from '@/components/site/section-header';
 export const metadata: Metadata = {
     title: 'About',
     description:
-        'Blessing Onuoha is a Frontend & Web3 Engineer with 3+ years of experience shipping fast, accessible products with React, Next.js, TypeScript and Solidity.',
+        'Blessing Onuoha is a Product Engineer with 3+ years building high-scale fintech, proptech, SaaS and Web3 applications with React, Next.js, TypeScript and Node.js.',
 };
 
 export default function AboutPage() {
@@ -45,6 +46,7 @@ export default function AboutPage() {
                     <ServicesList />
                 </div>
             </section>
+            <ExperienceTimeline />
             <MeetEngineer />
             <Cta />
         </>

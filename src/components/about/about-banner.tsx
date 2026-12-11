@@ -17,7 +17,7 @@ export function AboutBanner() {
                             About Me
                         </h1>
                         <p className='mx-auto max-w-[1100px] text-[28px] leading-[150%] font-bold tracking-[-0.56px] text-gray max-[992px]:text-[22px] max-[768px]:text-[18px] max-[768px]:leading-[140%] max-[768px]:font-medium max-[768px]:tracking-[-0.2px] max-[480px]:text-[16px]'>
-                            I’m Blessing, a frontend and web3 engineer who ships fast, accessible products. I
+                            I’m Blessing, a product engineer who ships fast, accessible products. I
                             work from concept to production with React, Next.js and TypeScript, and I care as
                             much about the details users feel as the architecture they never see.
                         </p>

@@ -56,7 +56,7 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
         before: 'Testing',
         after: '& Quality',
         sticker: 'bug',
-        caption: 'Playwright, Cypress and Jest keep shipping boring.',
+        caption: 'Playwright, Jest and Vitest keep shipping boring.',
     },
     {
         id: 'ship-and-learn',
