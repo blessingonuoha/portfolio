@@ -87,7 +87,7 @@ export default async function Image() {
           padding: 72,
           background: BG,
           color: FG,
-          fontFamily: body,
+          ...(body ? { fontFamily: body } : {}),
           position: "relative",
         }}
       >
@@ -147,7 +147,7 @@ export default async function Image() {
             <div
               style={{
                 display: "flex",
-                fontFamily: heading,
+                ...(heading ? { fontFamily: heading } : {}),
                 fontWeight: 700,
                 fontSize: 88,
                 lineHeight: 1,
@@ -164,7 +164,7 @@ export default async function Image() {
             <div
               style={{
                 display: "flex",
-                fontFamily: heading,
+                ...(heading ? { fontFamily: heading } : {}),
                 fontWeight: 700,
                 fontSize: 44,
                 letterSpacing: "-0.02em",
