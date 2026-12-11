@@ -262,13 +262,10 @@
 }
 
 /* About photo: hand-drawn arrow that draws itself when the photo scrolls into view.
-   One continuous stroke: the swoosh and loop draw with an ease-in-out, then the head follows. */
-.photo-arrow .arrow-line,
-.photo-arrow .arrow-head { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.photo-arrow.in .arrow-line { animation: arrow-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards; }
-.photo-arrow.in .arrow-head { animation: arrow-draw 0.4s ease-out 3.05s forwards; }
+   Body and arrowhead are one continuous stroke, so the head is drawn by the same motion. */
+.photo-arrow .arrow-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.photo-arrow.in .arrow-line { animation: arrow-draw 2.6s cubic-bezier(0.5, 0, 0.3, 1) 0.9s forwards; }
 @keyframes arrow-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .photo-arrow .arrow-line,
-  .photo-arrow .arrow-head { stroke-dashoffset: 0; animation: none !important; }
+  .photo-arrow .arrow-line { stroke-dashoffset: 0; animation: none !important; }
 }
