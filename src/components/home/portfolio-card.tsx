@@ -44,10 +44,15 @@ export function PortfolioCard({
                 >
                     View
                 </span>
-                <div className='absolute inset-x-0 bottom-0 z-[1] flex flex-wrap items-center gap-[10px] border-t border-white px-6 py-4 text-[18px] tracking-[-0.4px] text-white max-lg:p-[10px] max-lg:text-base max-md:gap-2 max-md:p-[6px] max-md:text-[14px]'>
-                    <span>{project.category}</span>
-                    <span aria-hidden className='size-[6px] shrink-0 rounded-full bg-white' />
-                    <span>{project.year}</span>
+                {/* dark scrim + solid chips keep the caption legible on any screenshot */}
+                <span aria-hidden className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#141414cc] to-transparent' />
+                <div className='absolute inset-x-0 bottom-0 z-[1] flex flex-wrap items-center gap-2 p-5 max-lg:p-3 max-md:gap-[6px] max-md:p-[10px]'>
+                    <span className='rounded-full bg-[#141414cc] px-4 py-[7px] text-[15px] leading-none font-medium text-white backdrop-blur-md max-md:px-3 max-md:py-[6px] max-md:text-[12px]'>
+                        {project.category}
+                    </span>
+                    <span className='rounded-full bg-white px-4 py-[7px] text-[15px] leading-none font-bold text-ink max-md:px-3 max-md:py-[6px] max-md:text-[12px]'>
+                        {project.year}
+                    </span>
                 </div>
             </div>
             <div className='flex flex-col items-start gap-[10px] px-5 max-md:px-2'>
