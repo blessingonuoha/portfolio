@@ -228,12 +228,6 @@ export default function HomePage() {
                             <span className='mr-5 rounded-[100px] border border-[#f6f6f633] px-7 py-[14px] text-[24px] leading-[150%] font-bold whitespace-nowrap text-white max-md:mr-4 max-md:px-4 max-md:py-2 max-md:text-[18px] max-[480px]:mr-[10px] max-[480px]:px-3 max-[480px]:py-[10px] max-[480px]:text-[15px] max-[480px]:leading-none'>
                                 {tool}
                             </span>
-                            <span
-                                aria-hidden
-                                className='flex size-14 items-center justify-center rounded-full border border-[#f6f6f633] max-md:size-12 max-[480px]:size-[37px]'
-                            >
-                                <ArrowUpRight className='size-5 text-coral max-[480px]:size-4' />
-                            </span>
                             <span aria-hidden className='mx-5 text-[24px] leading-none text-white max-md:mx-4 max-[480px]:mx-[10px] max-[480px]:text-[18px]'>
                                 ✶
                             </span>
