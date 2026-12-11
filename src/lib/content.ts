@@ -6,10 +6,10 @@ type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
 export const SITE = {
     name: 'Blessing Onuoha',
-    role: 'Frontend & Web3 Engineer',
+    role: 'Product Engineer',
     email: 'blessingonuoha.dev@gmail.com',
     location: 'Nigeria · Open to Remote',
-    tagline: 'I build fast, accessible products for the web and web3.',
+    tagline: 'I build fast, accessible products for the web.',
     calendly: 'https://calendly.com/blessing_devhub/one-on-one-meeting',
     resume: '/001_BLESSING_ONUOHA_RESUME.pdf',
 };

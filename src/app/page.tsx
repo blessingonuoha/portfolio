@@ -38,7 +38,7 @@ export default function HomePage() {
                                 <span className='text-[16px] leading-[150%] font-medium'>{SITE.role}</span>
                             </div>
                             <div className='mb-[45px] max-lg:mb-6 max-md:mb-5'>
-                                <h1 className='banner-title max-lg:!mb-4 max-md:!mb-[10px]'>Building fast, accessible products for the web and web3.</h1>
+                                <h1 className='banner-title max-lg:!mb-4 max-md:!mb-[10px]'>Building fast, accessible products for the web.</h1>
                                 <p className='w-full max-w-[525px] text-[18px] leading-[150%] font-medium text-gray max-lg:mx-auto max-lg:max-w-full max-[480px]:max-w-[315px]'>
                                     I’m {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from wallet-connected apps to
                                     fintech dashboards.
