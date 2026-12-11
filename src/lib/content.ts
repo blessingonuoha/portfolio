@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
         year: '2025',
         tags: ['Next.js', 'Viem', 'Alchemy SDK', 'Biconomy'],
         href: 'https://studio.jamit.app',
-        images: ['/projects/studio-1.png'],
+        images: ['/projects/studio-1.webp', '/projects/studio-2.webp', '/projects/studio-3.webp', '/projects/studio-4.webp'],
         accent: 'from-indigo-500/30 via-violet-500/20 to-transparent',
     },
     {
