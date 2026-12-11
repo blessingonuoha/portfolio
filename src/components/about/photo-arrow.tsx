@@ -39,9 +39,7 @@ export function PhotoArrow() {
             focusable='false'
         >
             <g fill='none' strokeLinecap='round' strokeLinejoin='round'>
-                {/* thin white outline keeps the arrow readable on any part of the photo */}
-                <path d={arrow} pathLength={1} className='arrow-line' stroke='#ffffff' strokeWidth={9} />
-                <path d={arrow} pathLength={1} className='arrow-line' stroke='#ff5a1f' strokeWidth={4.5} />
+                <path d={arrow} pathLength={1} className='arrow-line' stroke='#ff5a1f' strokeWidth={5.5} />
             </g>
         </svg>
     );
