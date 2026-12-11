@@ -1,4 +1,5 @@
 import { Briefcase, Rocket, ShieldCheck, TrendingUp, type LucideIcon } from 'lucide-react';
+import { PhotoArrow } from '@/components/about/photo-arrow';
 import { Counter } from '@/components/site/counter';
 import { RevealImage } from '@/components/site/reveal-image';
 import { SiteButton } from '@/components/site/site-button';
@@ -32,15 +33,18 @@ export function AboutBanner() {
                     </div>
                 </div>
 
-                <RevealImage
-                    src='/gallery/work-2.jpg'
-                    alt='Blessing with teammates at a Jamit event'
-                    width={1920}
-                    height={1080}
-                    priority
-                    sizes='(max-width: 1350px) 100vw, 1320px'
-                    className='mb-[110px] rounded-[20px] max-[992px]:mb-10 max-[768px]:rounded-[12px] max-[768px]:mb-6 max-[480px]:mb-[10px]'
-                />
+                <div className='relative mb-[110px] max-[992px]:mb-10 max-[768px]:mb-6 max-[480px]:mb-[10px]'>
+                    <RevealImage
+                        src='/gallery/work-2.jpg'
+                        alt='Blessing with teammates at a Jamit event'
+                        width={1920}
+                        height={1080}
+                        priority
+                        sizes='(max-width: 1350px) 100vw, 1320px'
+                        className='rounded-[20px] max-[768px]:rounded-[12px]'
+                    />
+                    <PhotoArrow />
+                </div>
 
                 <ul className='grid list-none grid-cols-4 gap-[30px] max-[992px]:grid-cols-2 max-[992px]:gap-4 max-[480px]:gap-[10px]'>
                     {STATS.map((s, i) => {
