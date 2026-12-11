@@ -16,8 +16,6 @@ export const SITE = {
 
 export type GalleryPhoto = { src: string; alt: string };
 
-// Behind-the-work photos. Drop files in public/gallery/ and list them here.
-// Any number works; the mosaic adapts. Missing files show a soft gradient tile.
 export const WORK_GALLERY: GalleryPhoto[] = [
     { src: '/gallery/work-1.jpg', alt: 'Blessing at work' },
     { src: '/gallery/work-2.jpg', alt: 'On the job' },
@@ -30,10 +28,11 @@ export const WORK_GALLERY: GalleryPhoto[] = [
 export type NavItem = { label: string; href: string };
 
 export const NAV_ITEMS: NavItem[] = [
-    { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Services', href: '/services' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Contact', href: '/contact' },
 ];
 
 export type Social = { label: string; href: string; icon: IconType };
@@ -222,3 +221,126 @@ export const MARQUEE_ITEMS: string[] = [
     'Viem',
     'Smart Contracts',
 ];
+
+/* ------------------------------------------------------------------
+   Redesign additions — content for the Ritovex-structured pages
+   ------------------------------------------------------------------ */
+
+export function slugify(input: string): string {
+    return input
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+export const projectSlug = (p: Project) => slugify(p.title);
+export const getProject = (slug: string) => PROJECTS.find((p) => projectSlug(p) === slug);
+
+export type Service = {
+    slug: string;
+    name: string;
+    short: string; // one-liner shown in the services list
+    overview: string;
+    included: { title: string; body: string }[];
+};
+
+export const SERVICES: Service[] = [
+    {
+        slug: 'frontend-engineering',
+        name: 'Frontend Engineering',
+        short: 'Fast, accessible interfaces in React, Next.js and TypeScript — from design system to production deploy.',
+        overview:
+            'I build the part of your product people actually touch: component systems, app shells, dashboards and marketing sites that load quickly, work with a keyboard, and stay maintainable as the team grows.',
+        included: [
+            { title: 'Architecture & setup', body: 'Next.js App Router structure, TypeScript config, linting, CI and preview deploys so the team ships safely from day one.' },
+            { title: 'Component systems', body: 'Accessible, themeable primitives built on Radix UI and shadcn/ui, documented and reusable across products.' },
+            { title: 'State, data & forms', body: 'TanStack Query, Zustand, React Hook Form and Zod wired to your APIs with sensible loading, error and empty states.' },
+            { title: 'Performance & accessibility', body: 'Core Web Vitals budgets, image and font optimisation, and WCAG-minded semantics checked before every release.' },
+        ],
+    },
+    {
+        slug: 'web3-development',
+        name: 'Web3 Development',
+        short: 'Wallet-connected apps, account abstraction and smart-contract security reviews.',
+        overview:
+            'From connecting wallets to reviewing the contracts behind them, I bridge the on-chain and app layers so web3 products feel like normal software — and stay safe. My audit work on Jamit cut contract vulnerabilities by 98%.',
+        included: [
+            { title: 'Wallet & account abstraction', body: 'Viem, Ethers.js, Alchemy and Biconomy integrations with gasless, social-login-friendly flows.' },
+            { title: 'Smart-contract audits', body: 'Manual review and testing of Solidity contracts, with prioritised findings and fix guidance.' },
+            { title: 'On-chain data', body: 'Reliable reads, event indexing and caching so the UI reflects chain state without lag or flicker.' },
+            { title: 'Payments & identity', body: 'Stripe, Stripe Identity and OAuth alongside crypto rails for products that straddle both worlds.' },
+        ],
+    },
+    {
+        slug: 'fullstack-products',
+        name: 'Fullstack Products',
+        short: 'End-to-end features: APIs, databases, auth and payments, shipped as one cohesive product.',
+        overview:
+            'When a project needs more than a frontend, I take features all the way through — data model, API, auth, payments and the interface on top — so there are fewer hand-offs and faster releases.',
+        included: [
+            { title: 'APIs & data', body: 'Node.js and Express services on MongoDB or Supabase, with validation and typed contracts shared with the client.' },
+            { title: 'Auth & payments', body: 'OAuth, session handling, Stripe and Paystack flows built with failure cases in mind.' },
+            { title: 'Storage & integrations', body: 'AWS S3, Cloudinary, Google Cloud Storage and Maps integrations wired up securely.' },
+            { title: 'Analytics & observability', body: 'PostHog and Google Analytics events plus error tracking, so you can see what users really do.' },
+        ],
+    },
+    {
+        slug: 'interaction-and-motion',
+        name: 'Interaction & Motion',
+        short: 'Purposeful animation and polish with GSAP and Framer Motion that never costs performance.',
+        overview:
+            'Good motion explains what is happening and makes an interface feel alive. I add scroll, hover and page transitions that are smooth on mid-range phones and respect reduced-motion preferences.',
+        included: [
+            { title: 'Scroll & reveal effects', body: 'Section reveals, counters and parallax built with GSAP or CSS, tuned for 60fps.' },
+            { title: 'Micro-interactions', body: 'Hover, focus and press states that give instant feedback without distracting.' },
+            { title: 'Page transitions', body: 'Route-level choreography that keeps context between views.' },
+            { title: 'Accessibility first', body: 'prefers-reduced-motion fallbacks and focus management baked in, not bolted on.' },
+        ],
+    },
+];
+
+export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+
+export const PROCESS_STEPS = [
+    {
+        n: '01',
+        title: 'Discover & Scope',
+        body: 'We align on goals, users and constraints, then I turn them into a clear scope, milestones and a technical plan.',
+    },
+    {
+        n: '02',
+        title: 'Design & Build',
+        body: 'I build in small, reviewable increments with preview deploys, so you see real progress every week.',
+    },
+    {
+        n: '03',
+        title: 'Launch & Improve',
+        body: 'We ship, measure with real analytics, and iterate — performance, accessibility and polish included.',
+    },
+];
+
+/** Real, resume-backed outcomes — shown where the template has testimonials. */
+export const IMPACT = [
+    { metric: '98%', label: 'fewer contract vulnerabilities', body: 'Security audits on the Jamit smart contracts cut identified vulnerabilities by 98%.', project: 'Jamit' },
+    { metric: '75%', label: 'user growth driven', body: 'Frontend work that improved onboarding and retention helped drive 75% user growth.', project: 'Jamit' },
+    { metric: 'Weeks → hours', label: 'to shortlist candidates', body: 'Led frontend for AI-driven shortlisting and employer dashboards that compress hiring time.', project: 'Nestrovar' },
+    { metric: '3 continents', label: 'of learners served', body: 'A Yoruba learning platform with live one-on-one and group classes, used across three continents.', project: 'Àwùjọ' },
+];
+
+export const TOOLS_TICKER = ['Web Design', 'React & Next.js', 'Web3', 'TypeScript', 'Motion', 'Accessibility'];
+
+export const FOOTER_LINKS = {
+    sitemap: [
+        { label: 'Home', href: '/' },
+        { label: 'About', href: '/about' },
+        { label: 'Services', href: '/services' },
+        { label: 'Projects', href: '/projects' },
+    ],
+    support: [
+        { label: 'Contact', href: '/contact' },
+        { label: 'Resume', href: '/001_BLESSING_ONUOHA_RESUME.pdf' },
+        { label: 'Book a call', href: 'https://calendly.com/blessing_devhub/one-on-one-meeting' },
+    ],
+};

@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { Preloader } from "@/components/sections/preloader";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { FloatingContactButton } from "@/components/sections/floating-contact-button";
+import { Navbar } from "@/components/site/navbar";
+import { Footer } from "@/components/site/footer";
 import { Analytics } from "@vercel/analytics/next";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const satoshi = localFont({
+  variable: "--font-satoshi",
   display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
+  src: [
+    { path: "../fonts/Satoshi-Light.ttf", weight: "300", style: "normal" },
+    { path: "../fonts/Satoshi-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/Satoshi-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../fonts/Satoshi-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../fonts/Satoshi-Black.ttf", weight: "900", style: "normal" },
+  ],
 });
 
 const siteUrl = "https://portfolio.blessingonuoha.dev";
@@ -66,26 +57,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark no-js ${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <head>
-        {/* Swap the no-js class as early as possible so reveal elements
-            start hidden only when GSAP can actually animate them in. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.remove('no-js');`,
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Preloader />
-        <SmoothScroll />
-        <div className="grain" aria-hidden />
-        {children}
-        <FloatingContactButton />
+    <html lang="en" className={`${satoshi.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-white text-ink">
+        {/* Without JS the reveal overlays would never lift — show images plainly. */}
+        <noscript>
+          <style>{`.reveal-half-l,.reveal-half-r{display:none}.reveal-img{transform:none}`}</style>
+        </noscript>
+        <Navbar />
+        <div className="page-wrapper flex flex-1 flex-col">
+          {children}
+          <Footer />
+        </div>
         <Analytics />
       </body>
     </html>
