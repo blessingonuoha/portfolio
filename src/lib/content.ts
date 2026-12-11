@@ -122,7 +122,7 @@ export const PROJECTS: Project[] = [
         year: '2025',
         tags: ['Next.js', 'Zustand', 'Stripe Identity', 'Account Abstraction'],
         href: 'https://my.jamit.app',
-        images: ['/projects/my-1.png'],
+        images: ['/projects/my-account-1.webp', '/projects/my-account-2.webp', '/projects/my-account-3.webp', '/projects/my-account-4.webp', '/projects/my-account-5.webp', '/projects/my-account-6.webp', '/projects/my-account-7.webp'],
         accent: 'from-blue-500/30 via-cyan-500/20 to-transparent',
     },
     {
