@@ -261,14 +261,14 @@
     50% { transform: translateY(-0.5cqw); }
 }
 
-/* About photo: hand-drawn zig-zag arrow that draws itself when the photo scrolls into view */
-.photo-arrow .arrow-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.photo-arrow .arrow-head { opacity: 0; }
-.photo-arrow.in .arrow-line { animation: arrow-draw 1.2s cubic-bezier(0.45, 0, 0.2, 1) 1.1s forwards; }
-.photo-arrow.in .arrow-head { animation: arrow-pop 0.35s ease-out 2.25s forwards; }
+/* About photo: hand-drawn arrow that draws itself when the photo scrolls into view.
+   One continuous stroke: the swoosh and loop draw with an ease-in-out, then the head follows. */
+.photo-arrow .arrow-line,
+.photo-arrow .arrow-head { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.photo-arrow.in .arrow-line { animation: arrow-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards; }
+.photo-arrow.in .arrow-head { animation: arrow-draw 0.4s ease-out 3.05s forwards; }
 @keyframes arrow-draw { to { stroke-dashoffset: 0; } }
-@keyframes arrow-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .photo-arrow .arrow-line { stroke-dashoffset: 0; animation: none !important; }
-  .photo-arrow .arrow-head { opacity: 1; animation: none !important; }
+  .photo-arrow .arrow-line,
+  .photo-arrow .arrow-head { stroke-dashoffset: 0; animation: none !important; }
 }
