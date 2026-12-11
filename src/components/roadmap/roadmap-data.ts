@@ -6,12 +6,17 @@ export type RoadmapSkill = {
     after: string;
     caption: string;
     sticker: StickerName;
+    /** Where the "see it in action" link goes — always a real page on this site. */
+    href: string;
+    cta: string;
 };
 
 /** Core skills of a product engineer, in the order the road reaches them. */
 export const ROADMAP_SKILLS: RoadmapSkill[] = [
     {
         id: 'product-thinking',
+        href: '/about',
+        cta: 'Read my story',
         before: 'Product',
         after: 'Thinking',
         sticker: 'compass',
@@ -19,6 +24,8 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     },
     {
         id: 'system-design',
+        href: '/services/fullstack-products',
+        cta: 'Full-stack products',
         before: 'System',
         after: 'Design',
         sticker: 'blocks',
@@ -26,6 +33,8 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     },
     {
         id: 'frontend-craft',
+        href: '/services/frontend-engineering',
+        cta: 'Frontend services',
         before: 'Frontend',
         after: 'Craft',
         sticker: 'window',
@@ -33,6 +42,8 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     },
     {
         id: 'web3-security',
+        href: '/projects/jamit',
+        cta: 'See Jamit',
         before: 'Web3',
         after: '& Security',
         sticker: 'shield',
@@ -40,6 +51,8 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     },
     {
         id: 'testing-quality',
+        href: '/projects/awujo',
+        cta: 'See Awujo',
         before: 'Testing',
         after: '& Quality',
         sticker: 'bug',
@@ -47,6 +60,8 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     },
     {
         id: 'ship-and-learn',
+        href: '/contact',
+        cta: 'Ship yours with me',
         before: 'Ship',
         after: '& Learn',
         sticker: 'rocket',

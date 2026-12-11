@@ -240,3 +240,23 @@
   .reveal-half-l, .reveal-half-r { display: none; }
   .reveal-img { transform: none; }
 }
+
+/* Skills roadmap: celebration + mascot motion */
+@keyframes rm-burst {
+    0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes rm-wiggle {
+    0%, 100% { transform: rotate(-6deg) scale(1); }
+    25% { transform: rotate(14deg) scale(1.18); }
+    55% { transform: rotate(-16deg) scale(1.12); }
+    80% { transform: rotate(8deg) scale(1.06); }
+}
+@keyframes rm-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+@keyframes rm-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5cqw); }
+}
