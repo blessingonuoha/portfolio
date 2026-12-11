@@ -12,6 +12,7 @@ import { PortfolioCard } from '@/components/home/portfolio-card';
 import { PortfolioStrip } from '@/components/home/portfolio-strip';
 import { SectionTitle } from '@/components/home/section-title';
 import { ServicesList } from '@/components/home/services-list';
+import { SkillsRoadmap } from '@/components/roadmap/skills-roadmap';
 import { PROCESS_STEPS, PROJECTS, SITE, STATS, TOOLS_TICKER } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -156,6 +157,9 @@ export default function HomePage() {
                     <ServicesList />
                 </div>
             </section>
+
+            {/* 4b · Core-skills roadmap — pinned, scroll-drawn road */}
+            <SkillsRoadmap />
 
             {/* 5 · Portfolio — sticky section, strip scrolls horizontally (>991px) */}
             <section className='section'>
