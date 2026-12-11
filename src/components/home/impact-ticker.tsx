@@ -4,7 +4,7 @@ import { IMPACT } from '@/lib/content';
 /** Template testimonial ticker slot (40s): 520px soft cards with real outcomes. */
 export function ImpactTicker() {
     return (
-        <Ticker duration={40} innerClassName='items-stretch'>
+        <Ticker duration={40} reverse innerClassName='items-stretch'>
             {IMPACT.map((item) => (
                 <article
                     key={item.metric}

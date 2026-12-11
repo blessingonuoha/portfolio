@@ -17,7 +17,7 @@ export function MeetEngineer() {
                 <article className='zoom-on-hover mx-auto grid max-w-[900px] grid-cols-[320px_1fr] overflow-hidden rounded-[20px] bg-soft max-[768px]:grid-cols-1'>
                     <div className='relative overflow-hidden'>
                         <Image
-                            src='/gallery/my-linkedin-profile.jpeg'
+                            src='/gallery/my-linkedin-profile.jpg'
                             alt={`${SITE.name}, ${SITE.role}`}
                             width={1024}
                             height={1280}
@@ -31,8 +31,8 @@ export function MeetEngineer() {
                             <p className='text-[18px] font-medium text-coral'>{SITE.role}</p>
                         </div>
                         <p className='text-[18px] leading-[150%] font-medium text-gray'>
-                            Based in {SITE.location}. I build products with React, Next.js, TypeScript and Solidity,
-                            and I’m available for freelance and full-time remote work.
+                            Based in {SITE.location}. I build products with React, Next.js, TypeScript and Solidity, and I’m available for freelance and
+                            full-time remote work.
                         </p>
                         <ul className='flex flex-wrap gap-x-5 gap-y-1 text-[16px] font-medium'>
                             {SOCIALS.map((s) => (

@@ -10,14 +10,20 @@ export function Ticker({
     duration,
     className,
     innerClassName,
+    reverse,
 }: {
     children: ReactNode;
     /** seconds for one full loop (sponsors 60, tools 30, testimonials 40) */
     duration: number;
     className?: string;
     innerClassName?: string;
+    /** scroll left → right instead of right → left */
+    reverse?: boolean;
 }) {
-    const style = { '--ticker-duration': `${duration}s` } as React.CSSProperties;
+    const style = {
+        '--ticker-duration': `${duration}s`,
+        animationDirection: reverse ? 'reverse' : undefined,
+    } as React.CSSProperties;
     return (
         <div className={`overflow-hidden ${className ?? ''}`}>
             <div className='ticker-track'>
