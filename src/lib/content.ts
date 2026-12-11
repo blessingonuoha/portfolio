@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
         year: '2025',
         tags: ['Next.js', 'TypeScript', 'Solidity', 'Ethers.js'],
         href: 'https://jamit.app',
-        images: ['/projects/jamit-1.webp', '/projects/jamit-2.webp', '/projects/jamit-3.webp', '/projects/jamit-4.webp', '/projects/jamit-5.webp'],
+        images: ['/projects/jamit-app-1.webp', '/projects/jamit-app-2.webp', '/projects/jamit-app-3.webp', '/projects/jamit-app-4.webp', '/projects/jamit-app-5.webp'],
         featured: true,
         accent: 'from-violet-500/30 via-indigo-500/20 to-transparent',
     },

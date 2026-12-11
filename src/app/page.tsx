@@ -58,7 +58,7 @@ export default function HomePage() {
                         </div>
                         <div className='relative w-full max-w-[631px] overflow-hidden rounded-[20px] max-lg:max-w-full max-md:rounded-xl'>
                             <RevealImage
-                                src={PROJECTS[0].images?.[0] ?? '/projects/jamit-1.webp'}
+                                src={PROJECTS[0].images?.[0] ?? '/projects/jamit-app-1.webp'}
                                 alt='Jamit web app, a project built by Blessing Onuoha'
                                 width={631}
                                 height={560}
