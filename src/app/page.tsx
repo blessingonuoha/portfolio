@@ -12,6 +12,7 @@ import { PortfolioCard } from '@/components/home/portfolio-card';
 import { PortfolioStrip } from '@/components/home/portfolio-strip';
 import { SectionTitle } from '@/components/home/section-title';
 import { ServicesList } from '@/components/home/services-list';
+import { ProcessStack } from '@/components/home/process-stack';
 import { SkillsRoadmap } from '@/components/roadmap/skills-roadmap';
 import { PROCESS_STEPS, PROJECTS, SITE, STATS, TOOLS_TICKER } from '@/lib/content';
 
@@ -37,12 +38,10 @@ export default function HomePage() {
                                 <span className='text-[16px] leading-[150%] font-medium'>{SITE.role}</span>
                             </div>
                             <div className='mb-[45px] max-lg:mb-6 max-md:mb-5'>
-                                <h1 className='banner-title max-lg:!mb-4 max-md:!mb-[10px]'>
-                                    Building fast, accessible products for the web and web3.
-                                </h1>
+                                <h1 className='banner-title max-lg:!mb-4 max-md:!mb-[10px]'>Building fast, accessible products for the web and web3.</h1>
                                 <p className='w-full max-w-[525px] text-[18px] leading-[150%] font-medium text-gray max-lg:mx-auto max-lg:max-w-full max-[480px]:max-w-[315px]'>
-                                    I’m {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from
-                                    wallet-connected apps to fintech dashboards.
+                                    I’m {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from wallet-connected apps to
+                                    fintech dashboards.
                                 </p>
                             </div>
                             <div className='flex items-center gap-6 max-lg:justify-center max-md:gap-4'>
@@ -80,9 +79,7 @@ export default function HomePage() {
                 <div className='container-r mb-10 max-md:mb-6'>
                     <div className='flex items-center gap-4'>
                         <span className='h-px w-full bg-[#17171733]' />
-                        <span className='flex-none rounded-[100px] bg-soft px-5 py-[5px] text-[14px] font-medium max-[480px]:px-4'>
-                            Products I’ve built
-                        </span>
+                        <span className='flex-none rounded-[100px] bg-soft px-5 py-[5px] text-[14px] font-medium max-[480px]:px-4'>Products I’ve built</span>
                         <span className='h-px w-full bg-[#17171733]' />
                     </div>
                 </div>
@@ -100,7 +97,7 @@ export default function HomePage() {
                     <div className='flex items-center justify-between gap-[10px] max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
                         <div className='relative w-full max-w-[584px] max-lg:max-w-full'>
                             <RevealImage
-                                src='/gallery/my-linkedin-profile.jpeg'
+                                src='/gallery/my-linkedin-profile.jpg'
                                 alt={`Portrait of ${SITE.name}`}
                                 width={1024}
                                 height={1280}
@@ -163,9 +160,7 @@ export default function HomePage() {
 
             {/* 5 · Portfolio — sticky section, strip scrolls horizontally (>991px) */}
             <section className='section'>
-                <PortfolioStrip
-                    header={<SectionTitle subtitle='Portfolio' title='Explore my real work' className='!mb-12 max-lg:!mb-10' />}
-                >
+                <PortfolioStrip header={<SectionTitle subtitle='Portfolio' title='Explore my real work' className='!mb-12 max-lg:!mb-10' />}>
                     {featured.map((p, i) => (
                         <PortfolioCard
                             key={p.title}
@@ -199,7 +194,7 @@ export default function HomePage() {
                                 Start Projects
                             </SiteButton>
                         </div>
-                        <div className='flex w-full max-w-[610px] flex-col gap-6 max-lg:max-w-full max-md:gap-4'>
+                        <ProcessStack>
                             {PROCESS_STEPS.map((step, i) => {
                                 const Icon = STEP_ICONS[i] ?? Code2;
                                 return (
@@ -220,7 +215,7 @@ export default function HomePage() {
                                     </div>
                                 );
                             })}
-                        </div>
+                        </ProcessStack>
                     </div>
                 </div>
             </section>
