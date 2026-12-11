@@ -85,10 +85,10 @@ export const PROJECTS: Project[] = [
         title: 'Farasha CRP',
         category: 'Marketing Site · Frontend',
         description:
-            'Marketing website for a boutique clinical research partner, built to turn visitors into booked consultations, contact inquiries and tagged Mailchimp subscribers.',
+            'Marketing website for a boutique clinical research partner, built to turn visitors into booked consultations, contact inquiries and tagged Mailchimp subscribers — including a LinkedIn lead-generation page where sponsors and candidates join a waitlist and get an automated Mailchimp response.',
         tags: ['Next.js 16', 'React 19', 'TypeScript', 'GSAP', 'Lenis', 'Zod', 'Vitest', 'Playwright', 'Mailchimp', 'Resend'],
         href: 'https://www.farashacrp.com',
-        images: ['/projects/farasha-1.webp', '/projects/farasha-2.webp', '/projects/farasha-3.webp', '/projects/farasha-4.webp', '/projects/farasha-5.webp'],
+        images: ['/projects/farasha-1.webp', '/projects/farasha-lead-1.webp', '/projects/farasha-lead-2.webp', '/projects/farasha-2.webp', '/projects/farasha-3.webp', '/projects/farasha-4.webp', '/projects/farasha-5.webp'],
         accent: 'from-emerald-500/30 via-teal-500/20 to-transparent',
     },
     {
