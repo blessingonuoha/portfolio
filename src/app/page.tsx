@@ -93,9 +93,6 @@ export default function HomePage() {
                 <div className='pointer-events-none absolute top-0 -right-5 size-[320px] -translate-y-1/2 max-md:-right-[70px] max-md:size-[200px]' aria-hidden>
                     <Pinwheel className='pinwheel-spin size-full' color='var(--ink)' />
                 </div>
-                <div className='pointer-events-none absolute bottom-0 left-2 size-[190px] max-md:-left-[50px] max-md:size-[140px]' aria-hidden>
-                    <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' color='#6d4aff' />
-                </div>
                 <div className='container-r'>
                     <SectionTitle
                         subtitle='Who I Am'
