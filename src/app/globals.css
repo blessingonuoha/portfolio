@@ -269,3 +269,10 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-arrow .arrow-line { stroke-dashoffset: 0; animation: none !important; }
 }
+
+/* Mentorship thank-you train: soft edge fade, pause on hover/focus. */
+.notes-train {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.notes-train:hover .ticker-inner { animation-play-state: paused; }
