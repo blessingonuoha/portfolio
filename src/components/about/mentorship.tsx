@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/site/section-header';
 import { SiteButton } from '@/components/site/site-button';
 import { MENTORING } from '@/lib/content';
 
-/** Volunteer mentoring at Rewriting the Code, with real (anonymous) thank-you notes from mentees. */
+/** Volunteer mentoring at Rewriting the Code, with real, named thank-you notes from mentees. */
 export function Mentorship() {
     return (
         <section className='section pb-0' aria-labelledby='mentorship-title'>
@@ -23,12 +23,13 @@ export function Mentorship() {
                     </div>
                     <ul className='flex flex-col gap-5'>
                         {MENTORING.notes.map((note) => (
-                            <li key={note} className='rounded-[20px] bg-soft p-8 max-md:rounded-2xl max-md:p-5'>
+                            <li key={note.name} className='rounded-[20px] bg-soft p-8 max-md:rounded-2xl max-md:p-5'>
                                 <Quote className='mb-4 size-6 text-coral' aria-hidden />
-                                <blockquote className='text-[18px] leading-[155%] text-ink max-md:text-[16px]'>“{note}”</blockquote>
-                                <p className='mt-5 border-t border-dashed border-[#17171733] pt-4 text-[15px] font-medium text-gray'>
-                                    Mentee · {MENTORING.org}
-                                </p>
+                                <blockquote className='text-[18px] leading-[155%] text-ink max-md:text-[16px]'>“{note.quote}”</blockquote>
+                                <footer className='mt-5 border-t border-dashed border-[#17171733] pt-4'>
+                                    <p className='text-[17px] leading-[140%] font-semibold text-ink'>{note.name}</p>
+                                    <p className='text-[15px] leading-[140%] text-gray'>{note.title}</p>
+                                </footer>
                             </li>
                         ))}
                     </ul>

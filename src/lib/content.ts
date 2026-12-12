@@ -397,8 +397,21 @@ export const MENTORING = {
     detail:
         'In one-on-one sessions I help mentees get unstuck on the basics, start their first portfolio, and plan their next steps — the same practical advice I wish I’d had early on.',
     notes: [
-        'Your advice on learning the basics and starting my portfolio immediately was really helpful. My next step is to continue working on my portfolio, learning React and build projects as I learn.',
-        'Thank you for your time and all the tips! I wrote them down and will take them into account going forward. It was definitely helpful.',
+        {
+            quote: 'Thank you for meeting me with today! I hope to see you in our next session about my progress',
+            name: 'Kalecia McNeal',
+            title: 'Catering Service Worker at Aramark (FSU Traditions Catering)',
+        },
+        {
+            quote: 'Thank you for your time and all the tips! I wrote them down and will take them into account going forward. It was definitely helpful.',
+            name: 'Romina Hosseinkhani',
+            title: 'Software Engineering Intern at Thought Machine',
+        },
+        {
+            quote: 'Thank you for taking the time to meet with me. Your advice on learning the basics and starting my portfolio immediately was really helpful. My next step is to continue working on my portfolio, learning React and build projects as I learn.',
+            name: 'Kelly Tiengane',
+            title: 'IT Project Manager at StudyHalo',
+        },
     ],
 };
 
