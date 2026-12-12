@@ -8,6 +8,8 @@ import { RevealImage } from '@/components/site/reveal-image';
 import { SiteButton } from '@/components/site/site-button';
 import { Ticker } from '@/components/site/ticker';
 import { ImpactTicker } from '@/components/home/impact-ticker';
+import { HeroShowcase, type HeroSlide } from '@/components/home/hero-showcase';
+import { HeroWord } from '@/components/home/hero-word';
 import { PartnersTicker } from '@/components/home/partners-ticker';
 import { PortfolioCard } from '@/components/home/portfolio-card';
 import { PortfolioStrip } from '@/components/home/portfolio-strip';
@@ -15,37 +17,50 @@ import { SectionTitle } from '@/components/home/section-title';
 import { ServicesList } from '@/components/home/services-list';
 import { ProcessStack } from '@/components/home/process-stack';
 import { SkillsRoadmap } from '@/components/roadmap/skills-roadmap';
-import { PROCESS_STEPS, PROJECTS, SITE, STATS, TOOLS_TICKER } from '@/lib/content';
+import { PROCESS_STEPS, PROJECTS, SITE, projectSlug, STATS, TOOLS_TICKER } from '@/lib/content';
 
 export const metadata: Metadata = {
     title: `${SITE.name} — ${SITE.role}`,
     description: SITE.tagline,
 };
 
+const HERO_WORDS = ['fast', 'accessible', 'secure', 'scalable'];
 const STEP_ICONS = [ClipboardList, Code2, Rocket];
 const STAT_ICONS = [Briefcase, Layers, TrendingUp, ShieldCheck];
 
 export default function HomePage() {
     const featured = [...PROJECTS.filter((p) => p.featured), ...PROJECTS.filter((p) => !p.featured)].slice(0, 4);
 
+    const heroSlides: HeroSlide[] = PROJECTS.filter((p) => p.images?.length)
+        .slice(0, 5)
+        .map((p) => ({ title: p.title, category: p.category, href: `/projects/${projectSlug(p)}`, src: p.images![0] }));
+
     return (
         <>
             {/* 1 · Banner */}
-            <section className='pt-[150px] pb-[60px] max-lg:pt-[120px] max-md:pt-[100px] max-md:pb-10'>
+            <section className='overflow-x-clip pt-[150px] pb-[60px] max-lg:pt-[120px] max-md:pt-[100px] max-md:pb-10'>
                 <div className='container-r'>
                     <div className='flex items-center justify-between gap-[10px] max-lg:flex-col max-lg:gap-10 max-[480px]:gap-[35px]'>
                         <div className='w-full max-w-[600px] max-lg:max-w-[700px] max-lg:text-center max-md:max-w-[450px]'>
-                            <div className='mb-[14px] inline-block bg-soft px-[11px] py-[3px]'>
+                            <div className='hero-rise mb-[14px] inline-block bg-soft px-[11px] py-[3px]'>
                                 <span className='text-[16px] leading-[150%] font-medium'>{SITE.role}</span>
                             </div>
                             <div className='mb-[45px] max-lg:mb-6 max-md:mb-5'>
-                                <h1 className='banner-title max-lg:!mb-4 max-md:!mb-[10px]'>Building fast, accessible products for the web.</h1>
-                                <p className='w-full max-w-[525px] text-[18px] leading-[150%] font-medium text-gray max-lg:mx-auto max-lg:max-w-full max-[480px]:max-w-[315px]'>
+                                <h1 className='banner-title hero-rise max-lg:!mb-4 max-md:!mb-[10px]' style={{ '--d': '100ms' } as React.CSSProperties}>
+                                    <span className='sr-only'>Building fast, accessible, secure and scalable products for the web.</span>
+                                    <span aria-hidden>
+                                        Building <HeroWord words={HERO_WORDS} /> products for the web.
+                                    </span>
+                                </h1>
+                                <p
+                                    className='hero-rise w-full max-w-[525px] text-[18px] leading-[150%] font-medium text-gray max-lg:mx-auto max-lg:max-w-full max-[480px]:max-w-[315px]'
+                                    style={{ '--d': '220ms' } as React.CSSProperties}
+                                >
                                     I’m {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from wallet-connected apps to
                                     fintech dashboards.
                                 </p>
                             </div>
-                            <div className='flex items-center gap-6 max-lg:justify-center max-md:gap-4'>
+                            <div className='hero-rise flex items-center gap-6 max-lg:justify-center max-md:gap-4' style={{ '--d': '340ms' } as React.CSSProperties}>
                                 <SiteButton href='/contact' arrow>
                                     Hire Me
                                 </SiteButton>
@@ -57,17 +72,7 @@ export default function HomePage() {
                                 </Link>
                             </div>
                         </div>
-                        <div className='notch-hero relative aspect-[631/560] w-full max-w-[631px] max-lg:max-w-full'>
-                            <RevealImage
-                                src={PROJECTS[0].images?.[0] ?? '/projects/jamit-app-1.webp'}
-                                alt='Jamit web app, a project built by Blessing Onuoha'
-                                width={631}
-                                height={560}
-                                priority
-                                sizes='(max-width: 991px) 100vw, 631px'
-                                className='h-full [&_img]:object-cover [&_img]:object-top [&_img]:!h-full'
-                            />
-                        </div>
+                        <HeroShowcase slides={heroSlides} />
                     </div>
                 </div>
             </section>

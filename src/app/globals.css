@@ -313,3 +313,25 @@
 /* Notched frames (top-right and bottom-left steps with soft fillets). Constant aspect ratio keeps the radii true. */
 .notch-hero { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
 .notch-portrait { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
+
+/* Hero: staggered rise-in, 3D tilt stage, rolling headline word, floating chips. */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-rise { opacity: 0; animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: var(--d, 0ms); }
+.hero-tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+}
+@keyframes hero-bob { 50% { translate: 0 -9px; } }
+.hero-float { animation: hero-bob 5s ease-in-out infinite; }
+.hero-word { transform: translateY(105%); }
+.hero-word.is-active { transform: translateY(0); transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1); }
+.hero-word.is-leaving { transform: translateY(-105%); transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1); }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-progress { animation: hero-progress linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { opacity: 1; animation: none; }
+  .hero-tilt { transform: none; }
+  .hero-float, .hero-progress { animation: none; }
+  .hero-word.is-leaving { display: none; }
+}
