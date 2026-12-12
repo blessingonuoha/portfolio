@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
         title: 'Duerents',
         category: 'PropTech',
         description:
-            "Led frontend for a property-rental platform serving landlords, tenants, and agents — maps, listings, and payments tailored to Nigeria's real-estate market.",
+            "Led frontend for a property-rental platform serving landlords, tenants, and agents — maps, listings, and payments tailored to the local real-estate market.",
         year: '2025',
         tags: ['Next.js', 'Google Maps API', 'Paystack', 'Zod'],
         href: 'https://duerents.com',
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
         title: 'Revlot',
         category: 'Car Auction · Frontend',
         description:
-            "Frontend engineering for Nigeria's first fully digital, escrow-protected car auction platform — built on a modern Next.js 15 + React 19 stack with Radix UI and a focus on fast, accessible interfaces.",
+            "Frontend engineering for a fully digital, escrow-protected car auction platform — built on a modern Next.js 15 + React 19 stack with Radix UI and a focus on fast, accessible interfaces.",
         year: '2024',
         tags: ['Next.js', 'React 19', 'Radix UI', 'shadcn/ui'],
         href: 'https://revlot.co',
@@ -354,7 +354,7 @@ export const EXPERIENCE: Role[] = [
     {
         title: 'Frontend Engineer',
         company: 'Deveote',
-        place: 'Lagos, Nigeria (Contract)',
+        place: 'Lagos (Contract)',
         period: 'March 2025 – Present',
         bullets: [
             'Led frontend development for Nestrovar, a talent-employer matching platform for African tech talent, with standardized candidate profiles and AI-driven shortlisting for employers.',
@@ -365,7 +365,7 @@ export const EXPERIENCE: Role[] = [
     {
         title: 'Fullstack Web3 Engineer',
         company: 'Jamit',
-        place: 'Lagos, Nigeria (Contract)',
+        place: 'Lagos (Contract)',
         period: 'June 2023 – May 2026',
         bullets: [
             'Built Studio Campus, a studio booking system with calendar availability, room reservations and Stripe/Paystack online payments, contributing to a 65% increase in revenue (per internal revenue reporting).',
