@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
         title: 'Duerents',
         category: 'PropTech',
         description:
-            "Led frontend for a property-rental platform serving landlords, tenants, and agents — maps, listings, and payments tailored to the local real-estate market.",
+            "Led frontend for a property-rental platform serving landlords, tenants, and agents — maps, listings, and payments tailored to Nigeria's real-estate market.",
         year: '2025',
         tags: ['Next.js', 'Google Maps API', 'Paystack', 'Zod'],
         href: 'https://duerents.com',
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
         title: 'Revlot',
         category: 'Car Auction · Frontend',
         description:
-            "Frontend engineering for a fully digital, escrow-protected car auction platform — built on a modern Next.js 15 + React 19 stack with Radix UI and a focus on fast, accessible interfaces.",
+            "Frontend engineering for Nigeria's first fully digital, escrow-protected car auction platform — built on a modern Next.js 15 + React 19 stack with Radix UI and a focus on fast, accessible interfaces.",
         year: '2024',
         tags: ['Next.js', 'React 19', 'Radix UI', 'shadcn/ui'],
         href: 'https://revlot.co',
