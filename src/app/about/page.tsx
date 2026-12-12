@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { AboutBanner } from '@/components/about/about-banner';
 import { ExperienceTimeline } from '@/components/about/experience-timeline';
 import { Mentorship } from '@/components/about/mentorship';
-import { MeetEngineer } from '@/components/about/meet-engineer';
 import { WhyChooseMe } from '@/components/about/why-choose-me';
 import { PartnersTicker } from '@/components/home/partners-ticker';
 import { ServicesList } from '@/components/home/services-list';
@@ -49,7 +48,6 @@ export default function AboutPage() {
             </section>
             <ExperienceTimeline />
             <Mentorship />
-            <MeetEngineer />
             <Cta />
         </>
     );
