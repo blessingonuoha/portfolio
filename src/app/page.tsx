@@ -91,7 +91,7 @@ export default function HomePage() {
             <section className='section relative overflow-hidden' id='about'>
                 {/* Half-wheel peeking out from under the partners band: the section's overflow clips the top half. */}
                 <div className='pointer-events-none absolute top-0 -right-5 size-[320px] -translate-y-1/2 max-md:-right-[70px] max-md:size-[200px]' aria-hidden>
-                    <Pinwheel className='pinwheel-spin size-full' />
+                    <Pinwheel className='pinwheel-spin size-full' color='var(--ink)' />
                 </div>
                 <div className='container-r'>
                     <SectionTitle
