@@ -1,11 +1,21 @@
+import { Pinwheel } from '@/components/site/pinwheel';
 import { SectionHeader } from '@/components/site/section-header';
 import { EDUCATION, EXPERIENCE } from '@/lib/content';
 
 /** Work history and education, straight from the CV. */
 export function ExperienceTimeline() {
     return (
-        <section className='section pb-0' aria-labelledby='experience-title'>
-            <div className='container-r'>
+        <section className='section relative pb-0' aria-labelledby='experience-title'>
+            {/* Pinned to the viewport while this section is on screen; the clip ends them where Mentorship begins. */}
+            <div className='pointer-events-none absolute inset-0 [clip-path:inset(0)]' aria-hidden>
+                <div className='fixed top-[90px] left-[26px] size-[320px] max-md:top-[80px] max-md:-left-[70px] max-md:size-[210px]'>
+                    <Pinwheel className='pinwheel-spin size-full' />
+                </div>
+                <div className='fixed top-[380px] right-[40px] size-[320px] max-md:top-[420px] max-md:-right-[70px] max-md:size-[210px]'>
+                    <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' />
+                </div>
+            </div>
+            <div className='container-r relative'>
                 <SectionHeader
                     className='justify-center text-center [&_p]:mx-auto'
                     subtitle='Experience'
