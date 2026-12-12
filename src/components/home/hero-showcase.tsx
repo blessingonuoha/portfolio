@@ -92,15 +92,6 @@ export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
                     />
                 </div>
 
-                {/* Top-right notch: availability */}
-                <div className='absolute top-0 right-0 flex h-[calc(7.29cqw-6px)] max-w-[46%] items-center gap-[1.2cqw] rounded-full bg-white/90 px-[1.8cqw] text-[clamp(10px,2.1cqw,14px)] font-medium text-ink shadow-[0_6px_20px_-8px_rgba(0,0,0,0.25)] [transform:translateZ(40px)]'>
-                    <span className='relative flex size-[1.5cqw] min-h-[6px] min-w-[6px]'>
-                        <span className='absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/70' />
-                        <span className='relative inline-flex size-full rounded-full bg-emerald-500' />
-                    </span>
-                    <span className='truncate'>Open to remote</span>
-                </div>
-
                 {/* Bottom-left notch: current project */}
                 <Link
                     href={current.href}
