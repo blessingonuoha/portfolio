@@ -270,9 +270,20 @@
   .photo-arrow .arrow-line { stroke-dashoffset: 0; animation: none !important; }
 }
 
-/* Mentorship thank-you train: soft edge fade, pause on hover/focus. */
-.notes-train {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+/* Mentorship thank-you train: fixed-height window, notes loop upward; pauses on hover. */
+@keyframes notes-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
 }
-.notes-train:hover .ticker-inner { animation-play-state: paused; }
+.notes-train-v {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+.notes-train-v-track { animation: notes-up 40s linear infinite; }
+.notes-train-v:hover .notes-train-v-track { animation-play-state: paused; }
+.notes-train-v-set { display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .notes-train-v { overflow-y: auto; }
+  .notes-train-v-track { animation: none; }
+}
