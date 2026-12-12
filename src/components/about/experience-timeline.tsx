@@ -8,10 +8,10 @@ export function ExperienceTimeline() {
         <section className='section relative pb-0' aria-labelledby='experience-title'>
             {/* Pinned to the viewport while this section is on screen; the clip ends them where Mentorship begins. */}
             <div className='pointer-events-none absolute inset-0 [clip-path:inset(0)]' aria-hidden>
-                <div className='fixed top-[90px] left-[26px] size-[320px] max-md:top-[80px] max-md:-left-[70px] max-md:size-[210px]'>
+                <div className='fixed top-[90px] left-[10px] size-[480px] max-md:top-[80px] max-md:-left-[110px] max-md:size-[300px]'>
                     <Pinwheel className='pinwheel-spin size-full' />
                 </div>
-                <div className='fixed top-[380px] right-[40px] size-[320px] max-md:top-[420px] max-md:-right-[70px] max-md:size-[210px]'>
+                <div className='fixed top-[300px] right-[20px] size-[480px] max-md:top-[420px] max-md:-right-[110px] max-md:size-[300px]'>
                     <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' />
                 </div>
             </div>
