@@ -10,15 +10,10 @@ import { cn } from '@/lib/utils';
 export type HeroSlide = { title: string; category: string; href: string; src: string };
 
 const INTERVAL = 3800;
-const PILLS = [
-    { label: 'React', cls: 'left-[4%] top-[20%]', delay: '0s' },
-    { label: 'Next.js', cls: 'left-[9%] top-[46%]', delay: '-1.6s' },
-    { label: 'TypeScript', cls: 'left-[3%] top-[70%]', delay: '-3.1s' },
-];
 
 /**
  * Interactive hero visual: the notched frame cycles through real project screenshots, tilts toward the pointer in 3D,
- * and carries floating glass chips at different depths. The two notches hold the "open to remote" tag and the current project.
+ * and carries a floating stat card. The bottom-left notch holds the current project.
  */
 export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
     const [idx, setIdx] = useState(0);
@@ -109,20 +104,7 @@ export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
                     />
                 </Link>
 
-                {/* Floating tech chips at different depths */}
-                {PILLS.map((p, i) => (
-                    <span
-                        key={p.label}
-                        aria-hidden
-                        className={cn(
-                            'hero-float absolute rounded-full border border-white/25 bg-ink/60 px-[1.8cqw] py-[0.8cqw] text-[clamp(10px,2cqw,13px)] font-medium text-white shadow-[0_8px_24px_-10px_rgba(0,0,0,0.5)] backdrop-blur-md',
-                            p.cls,
-                        )}
-                        style={{ animationDelay: p.delay, transform: `translateZ(${60 + i * 12}px)` }}
-                    >
-                        {p.label}
-                    </span>
-                ))}
+                {/* Floating stat card */}
                 <span
                     aria-hidden
                     className='hero-float absolute right-[5%] bottom-[16%] rounded-[14px] bg-white px-[2.2cqw] py-[1.4cqw] text-ink shadow-[0_14px_34px_-12px_rgba(0,0,0,0.45)] [transform:translateZ(80px)]'
