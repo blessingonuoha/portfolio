@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Briefcase, ClipboardList, Code2, Layers, Rocket, ShieldCheck, TrendingUp } from 'lucide-react';
 import { Cta } from '@/components/site/cta';
 import { Counter } from '@/components/site/counter';
+import { Pinwheel } from '@/components/site/pinwheel';
 import { RevealImage } from '@/components/site/reveal-image';
 import { SiteButton } from '@/components/site/site-button';
 import { Ticker } from '@/components/site/ticker';
@@ -87,7 +88,11 @@ export default function HomePage() {
             </section>
 
             {/* 3 · About */}
-            <section className='section' id='about'>
+            <section className='section relative overflow-hidden' id='about'>
+                {/* Half-wheel peeking out from under the partners band: the section's overflow clips the top half. */}
+                <div className='pointer-events-none absolute top-0 -right-5 size-[320px] -translate-y-1/2 max-md:-right-[70px] max-md:size-[200px]' aria-hidden>
+                    <Pinwheel className='pinwheel-spin size-full' />
+                </div>
                 <div className='container-r'>
                     <SectionTitle
                         subtitle='Who I Am'
