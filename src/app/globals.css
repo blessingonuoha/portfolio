@@ -288,8 +288,8 @@
   .notes-train-v-track { animation: none; }
 }
 
-/* Decorative pinwheels: slow continuous spin. */
+/* Decorative pinwheels: continuous spin. */
 @keyframes pinwheel { to { transform: rotate(360deg); } }
-.pinwheel-spin { animation: pinwheel 60s linear infinite; }
+.pinwheel-spin { animation: pinwheel 24s linear infinite; }
 .pinwheel-spin-rev { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { .pinwheel-spin { animation: none; } }
