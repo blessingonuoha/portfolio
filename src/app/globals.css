@@ -1,50 +1,48 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /* ============================================================
-   Design tokens — OLED dark, violet→indigo accent
+   Design tokens — measured from the reference template
+   (ritovex.webflow.io): ink #141414, coral #ff7a52, gray #494852,
+   soft #f6f6f9. Satoshi throughout.
    ============================================================ */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.3125rem; /* 5px — the template's button radius */
 
-  /* Core surfaces (near-OLED black, layered) */
-  --background: #09090b;
-  --foreground: #fafafa;
+  --ink: #141414;
+  --coral: #ff7a52;
+  --gray: #494852;
+  --soft: #f6f6f9;
+  --line: rgba(27, 26, 39, 0.2); /* dashed nav / divider lines */
+  --card-line: rgba(23, 23, 23, 0.1);
 
-  --card: #111114;
-  --card-foreground: #fafafa;
-
-  --popover: #131316;
-  --popover-foreground: #fafafa;
-
-  /* Brand: violet → indigo */
-  --primary: #8b5cf6;
+  /* shadcn token names, remapped so ui/* components keep working */
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
   --primary-foreground: #ffffff;
-
-  --secondary: #1c1c20;
-  --secondary-foreground: #ededed;
-
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-
-  --accent: #6366f1;
-  --accent-foreground: #ffffff;
-
-  --destructive: #ef4444;
+  --secondary: var(--soft);
+  --secondary-foreground: var(--ink);
+  --muted: var(--soft);
+  --muted-foreground: var(--gray);
+  --accent: var(--coral);
+  --accent-foreground: var(--ink);
+  --destructive: #e5484d;
   --destructive-foreground: #ffffff;
+  --border: var(--card-line);
+  --input: var(--card-line);
+  --ring: var(--coral);
 
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #8b5cf6;
-
-  /* Decorative */
-  --glow: rgba(139, 92, 246, 0.35);
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --section-gap: 110px;
+  --nav-h: 84px;
 }
 
 @theme inline {
+  --font-sans: var(--font-satoshi), Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -60,149 +58,280 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
-  --font-mono: var(--font-geist-mono);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-gray: var(--gray);
+  --color-soft: var(--soft);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: 12px;
+  --radius-xl: 20px;
 }
 
 @layer base {
   * {
     border-color: var(--border);
   }
-
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto; /* the reference has no smooth-scroll lib */
   }
-
-  /* Lenis owns scrolling when active; defer native smooth-scroll to it. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
   body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-satoshi), Arial, sans-serif;
+    font-size: 16px;
+    line-height: 150%;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 120%;
+    margin: 0;
+  }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; vertical-align: middle; display: inline-block; }
+}
+
+/* ============================================================
+   Layout primitives (1:1 with the template's .container/.section)
+   ============================================================ */
+@layer components {
+  .container-r {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 15px;
+  }
+  .section {
+    padding-block: var(--section-gap);
   }
 
-  ::selection {
-    background: var(--glow);
+  .section-subtitle {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 100%;
+    font-weight: 500;
+  }
+  .section-title {
+    font-size: 48px;
+    line-height: 150%;
+    letter-spacing: -0.96px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .section-title.white { color: #fff; }
+  .section-description {
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 150%;
+    font-weight: 500;
+  }
+
+  .banner-title {
+    font-size: 60px;
+    line-height: 130%;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin-bottom: 20px;
+  }
+  .inner-banner-title {
+    font-size: 60px;
+    line-height: 130%;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+  }
+  .cta-title {
     color: #fff;
+    letter-spacing: -2.4px;
+    font-size: 120px;
+    line-height: 100%;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
+  @media (max-width: 991px) {
+    :root { --section-gap: 80px; }
+    .banner-title, .inner-banner-title { font-size: 56px; line-height: 120%; }
+    .section-title { font-size: 40px; }
+    .cta-title { font-size: 86px; letter-spacing: -0.8px; }
   }
-  ::-webkit-scrollbar-track {
-    background: var(--background);
+  @media (max-width: 767px) {
+    :root { --section-gap: 60px; }
+    .banner-title, .inner-banner-title { font-size: 46px; letter-spacing: -1px; }
+    .cta-title { font-size: 58px; }
   }
-  ::-webkit-scrollbar-thumb {
-    background: #27272a;
-    border-radius: 9999px;
-    border: 2px solid var(--background);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+  @media (max-width: 479px) {
+    .container-r { padding-inline: 10px; }
+    .banner-title, .inner-banner-title { font-size: 32px; }
+    .section-title { letter-spacing: -0.2px; }
+    .cta-title { font-size: 38px; letter-spacing: -0.2px; }
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: var(--font-display), system-ui, sans-serif;
-  }
+/* ============================================================
+   Motion — values lifted from the template's IX2 interactions
+   ============================================================ */
 
-  /* Film grain overlay — adds analog texture over the whole UI */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    pointer-events: none;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .text-gradient {
-    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.55) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .text-gradient-brand {
-    background: linear-gradient(120deg, #a78bfa 0%, #818cf8 50%, #6366f1 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .glow-primary {
-    box-shadow: 0 0 40px -8px var(--glow);
-  }
-
-  /* Subtle background grid + radial glow */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .bg-radial-glow {
-    background:
-      radial-gradient(600px circle at 50% 0%, rgba(139, 92, 246, 0.12), transparent 60%);
-  }
-
-  /* GSAP reveal start states — hidden by default, JS animates in.
-     If JS/GSAP fails, fallback below restores visibility. */
-  .reveal {
-    opacity: 0;
-    will-change: transform, opacity;
-  }
+/* Visible keyboard focus on both light and dark (ink) sections */
+:focus-visible {
+  outline: 2px solid #ff7a52;
+  outline-offset: 2px;
 }
 
-/* Accessibility: respect reduced motion + JS-off fallback */
+/* a-11  "0.4S Delay": page-wrapper 0 → 1, 500ms after a 400ms hold */
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-wrapper {
+  animation: page-in 500ms linear 400ms both;
+}
+
+/* a-12 / a-18 / a-19  tickers: translateX 0 → -100%, linear, infinite.
+   Durations: sponsors 60s, tools 30s, testimonials 40s. */
+@keyframes ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+.ticker-inner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  animation: ticker var(--ticker-duration, 40s) linear infinite;
+}
+
+/* a-31  "Image Reveal": two overlay halves slide away (outQuart, 1s,
+   after 500ms) while the image settles from 1.1 → 1. */
+.reveal-img { transform: scale(1.1); transition: transform 1s cubic-bezier(0.165, 0.84, 0.44, 1) 500ms; }
+.reveal-half-l, .reveal-half-r {
+  position: absolute; top: 0; bottom: 0; width: 50.2%;
+  background: #fff;
+  transition: transform 1s cubic-bezier(0.165, 0.84, 0.44, 1) 500ms;
+}
+.reveal-half-l { left: 0; }
+.reveal-half-r { right: 0; }
+.reveal.in .reveal-img { transform: scale(1); }
+.reveal.in .reveal-half-l { transform: translateY(-100%); }
+.reveal.in .reveal-half-r { transform: translateY(100%); }
+
+/* a-14 / a-20  hover image zoom 1 → 1.1 over 1s */
+.zoom-on-hover .zoom-img { transition: transform 500ms ease; }
+.zoom-on-hover:hover .zoom-img { transform: scale(1.1); transition: transform 1s ease; }
+
+/* a-3  odometer digits roll for 2.5s with the template's custom bezier */
+.odo-col {
+  display: flex; flex-direction: column;
+  transition: transform 2.5s cubic-bezier(0.784, 0.325, 0.222, 0.98);
+}
+
+/* Respect reduced motion: stop tickers, skip reveals and rolls. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .page-wrapper { animation: none; }
+  .ticker-inner { animation: none; }
+  .reveal-img, .reveal-half-l, .reveal-half-r, .odo-col, .zoom-on-hover .zoom-img {
+    transition: none !important;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  .reveal-half-l, .reveal-half-r { display: none; }
+  .reveal-img { transform: none; }
 }
 
-/* Fallback if JS disabled: never leave content invisible */
-.no-js .reveal {
-  opacity: 1;
+/* Skills roadmap: celebration + mascot motion */
+@keyframes rm-burst {
+    0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes rm-wiggle {
+    0%, 100% { transform: rotate(-6deg) scale(1); }
+    25% { transform: rotate(14deg) scale(1.18); }
+    55% { transform: rotate(-16deg) scale(1.12); }
+    80% { transform: rotate(8deg) scale(1.06); }
+}
+@keyframes rm-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+@keyframes rm-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5cqw); }
+}
+
+/* About photo: hand-drawn arrow that draws itself when the photo scrolls into view.
+   Body and arrowhead are one continuous stroke, so the head is drawn by the same motion. */
+.photo-arrow .arrow-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.photo-arrow.in .arrow-line { animation: arrow-draw 2.6s cubic-bezier(0.5, 0, 0.3, 1) 0.9s forwards; }
+@keyframes arrow-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .photo-arrow .arrow-line { stroke-dashoffset: 0; animation: none !important; }
+}
+
+/* Mentorship thank-you train: fixed-height window, notes loop upward; pauses on hover. */
+@keyframes notes-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+.notes-train-v {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+.notes-train-v-track { animation: notes-up 40s linear infinite; }
+.notes-train-v:hover .notes-train-v-track { animation-play-state: paused; }
+.notes-train-v-set { display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .notes-train-v { overflow-y: auto; }
+  .notes-train-v-track { animation: none; }
+}
+
+/* Decorative pinwheels: continuous spin. */
+@keyframes pinwheel { to { transform: rotate(360deg); } }
+.pinwheel-spin { animation: pinwheel 24s linear infinite; }
+.pinwheel-spin-rev { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .pinwheel-spin { animation: none; } }
+
+/* Orange highlighter sweep behind a phrase once its paragraph is in view. */
+.hl-sweep {
+  color: inherit;
+  padding: 0 0.2em;
+  margin: 0 -0.05em;
+  border-radius: 4px;
+  background: linear-gradient(#ff5a1f, #ff5a1f) no-repeat left center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.3s, color 0.3s ease 0.7s;
+}
+.in > .hl-sweep { background-size: 100% 100%; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .hl-sweep { background-size: 100% 100%; color: #fff; transition: none; }
+}
+
+/* Notched frames (top-right and bottom-left steps with soft fillets). Constant aspect ratio keeps the radii true. */
+.notch-hero { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
+.notch-portrait { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
+
+/* Hero: staggered rise-in, 3D tilt stage, rolling headline word, floating chips. */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-rise { opacity: 0; animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: var(--d, 0ms); }
+.hero-tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+}
+@keyframes hero-bob { 50% { translate: 0 -9px; } }
+.hero-float { animation: hero-bob 5s ease-in-out infinite; }
+.hero-word { transform: translateY(105%); }
+.hero-word.is-active { transform: translateY(0); transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1); }
+.hero-word.is-leaving { transform: translateY(-105%); transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1); }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-progress { animation: hero-progress linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { opacity: 1; animation: none; }
+  .hero-tilt { transform: none; }
+  .hero-float, .hero-progress { animation: none; }
+  .hero-word.is-leaving { display: none; }
 }
