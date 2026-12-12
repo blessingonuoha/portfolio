@@ -293,3 +293,19 @@
 .pinwheel-spin { animation: pinwheel 24s linear infinite; }
 .pinwheel-spin-rev { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { .pinwheel-spin { animation: none; } }
+
+/* Orange highlighter sweep behind a phrase once its paragraph is in view. */
+.hl-sweep {
+  color: inherit;
+  padding: 0 0.2em;
+  margin: 0 -0.05em;
+  border-radius: 4px;
+  background: linear-gradient(#ff5a1f, #ff5a1f) no-repeat left center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.3s, color 0.3s ease 0.7s;
+}
+.in > .hl-sweep { background-size: 100% 100%; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .hl-sweep { background-size: 100% 100%; color: #fff; transition: none; }
+}

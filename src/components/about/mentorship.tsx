@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react';
 import { SectionHeader } from '@/components/site/section-header';
+import { MentorshipSummary } from '@/components/about/mentorship-summary';
 import { SiteButton } from '@/components/site/site-button';
 import { MENTORING } from '@/lib/content';
 
@@ -28,7 +29,11 @@ export function Mentorship() {
                             subtitle='Mentorship'
                             title={<span id='mentorship-title'>Giving back through mentoring</span>}
                         />
-                        <p className='mb-4 text-[20px] leading-[150%] font-medium text-ink max-md:text-[18px]'>{MENTORING.summary}</p>
+                        <MentorshipSummary
+                            className='mb-4 text-[20px] leading-[150%] font-medium text-ink max-md:text-[18px]'
+                            text={MENTORING.summary}
+                            highlight={MENTORING.org}
+                        />
                         <p className='mb-8 text-[18px] leading-[150%] text-gray max-md:text-[16px]'>{MENTORING.detail}</p>
                         <SiteButton href={MENTORING.url} variant='dark' arrow external>
                             Visit Rewriting the Code
