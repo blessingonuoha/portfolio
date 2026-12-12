@@ -98,7 +98,10 @@ export default function HomePage() {
                 <div className='pointer-events-none absolute top-0 -right-5 size-[320px] -translate-y-1/2 max-md:-right-[70px] max-md:size-[200px]' aria-hidden>
                     <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' color='var(--ink)' />
                 </div>
-                <div className='container-r'>
+                <div className='container-r relative'>
+                    <div className='pointer-events-none absolute -z-10 -top-4 -left-[98px] size-[320px] max-lg:-left-16 max-lg:size-[240px] max-md:-top-6 max-md:-left-12 max-md:size-[130px]' aria-hidden>
+                        <Pinwheel className='pinwheel-spin size-full' />
+                    </div>
                     <SectionTitle
                         subtitle='Who I Am'
                         title='Engineer for products that need to be fast, safe and clear.'
