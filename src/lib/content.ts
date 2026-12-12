@@ -50,7 +50,7 @@ export const SOCIALS: Social[] = [
 export type Stat = { value: string; label: string };
 
 export const STATS: Stat[] = [
-    { value: '3+', label: 'Years building' },
+    { value: '4+', label: 'Years building' },
     { value: '65%', label: 'Revenue increase' },
     { value: '75%', label: 'User acquisition up' },
     { value: '98%', label: 'Contract vulns cut' },

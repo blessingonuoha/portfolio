@@ -45,7 +45,7 @@ export function WhyChooseMe() {
                             <h2 className='section-title block'>Engineering with care for the people using it</h2>
                         </div>
                         <p className='section-description mb-12 max-w-[610px] max-[992px]:max-w-full max-[768px]:mb-[30px]'>
-                            I’m a Product Engineer with 3+ years building high-scale fintech, proptech, SaaS and Web3 applications. I pair strong fundamentals with a
+                            I’m a Product Engineer with 4+ years building high-scale fintech, proptech, SaaS and Web3 applications. I pair strong fundamentals with a
                             taste for polish, and I stay close to the outcome: faster pages, safer contracts, happier users.
                         </p>
                         <div className='mb-12 grid grid-cols-2 gap-8 max-[992px]:gap-x-[60px] max-[992px]:gap-y-5 max-[768px]:mb-[30px] max-[480px]:grid-cols-1 max-[480px]:gap-4'>

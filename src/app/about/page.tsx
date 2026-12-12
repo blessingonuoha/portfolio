@@ -11,7 +11,7 @@ import { SectionHeader } from '@/components/site/section-header';
 export const metadata: Metadata = {
     title: 'About',
     description:
-        'Blessing Onuoha is a Product Engineer with 3+ years building high-scale fintech, proptech, SaaS and Web3 applications with React, Next.js, TypeScript and Node.js.',
+        'Blessing Onuoha is a Product Engineer with 4+ years building high-scale fintech, proptech, SaaS and Web3 applications with React, Next.js, TypeScript and Node.js.',
 };
 
 export default function AboutPage() {
