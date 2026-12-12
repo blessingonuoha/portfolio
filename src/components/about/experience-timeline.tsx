@@ -11,7 +11,7 @@ export function ExperienceTimeline() {
                 <div className='fixed top-[90px] left-[10px] size-[480px] max-md:top-[80px] max-md:-left-[110px] max-md:size-[300px]'>
                     <Pinwheel className='pinwheel-spin size-full' />
                 </div>
-                <div className='fixed top-[300px] right-[20px] size-[480px] max-md:top-[420px] max-md:-right-[110px] max-md:size-[300px]'>
+                <div className='fixed top-[440px] right-[20px] size-[480px] max-md:top-[520px] max-md:-right-[110px] max-md:size-[300px]'>
                     <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' />
                 </div>
             </div>
