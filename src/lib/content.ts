@@ -388,6 +388,20 @@ export const EXPERIENCE: Role[] = [
 
 export const EDUCATION = { school: 'University of Nigeria', degree: 'BS in Computer and Robotics Education', period: 'Nov 2023' };
 
+/** Volunteer mentoring alongside the day job. Notes are real thank-you messages from mentees, shown without names. */
+export const MENTORING = {
+    org: 'Rewriting the Code',
+    url: 'https://rewritingthecode.org',
+    summary:
+        'Alongside product engineering, I mentor at Rewriting the Code — a community of 50,000+ technologists supporting women in tech from university through early career.',
+    detail:
+        'In one-on-one sessions I help mentees get unstuck on the basics, start their first portfolio, and plan their next steps — the same practical advice I wish I’d had early on.',
+    notes: [
+        'Your advice on learning the basics and starting my portfolio immediately was really helpful. My next step is to continue working on my portfolio, learning React and build projects as I learn.',
+        'Thank you for your time and all the tips! I wrote them down and will take them into account going forward. It was definitely helpful.',
+    ],
+};
+
 export const TOOLS_TICKER = ['Web Design', 'React & Next.js', 'Web3', 'TypeScript', 'Motion', 'Accessibility'];
 
 export const FOOTER_LINKS = {
