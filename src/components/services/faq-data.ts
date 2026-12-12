@@ -15,7 +15,7 @@ export const FAQS: FaqItem[] = [
     },
     {
         question: 'Are you available right now, and where are you based?',
-        answer: 'I am based in Nigeria and work remotely with teams and clients in other time zones. Availability changes with my current commitments, so the quickest way to get an accurate answer is to book a call or send a message with a rough idea of scope and timing.',
+        answer: 'I work remotely with teams and clients in other time zones. Availability changes with my current commitments, so the quickest way to get an accurate answer is to book a call or send a message with a rough idea of scope and timing.',
     },
     {
         question: 'Which technologies do you work with?',

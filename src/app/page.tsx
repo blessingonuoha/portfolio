@@ -97,7 +97,7 @@ export default function HomePage() {
                     <SectionTitle
                         subtitle='Who I Am'
                         title='Engineer for products that need to be fast, safe and clear.'
-                        description='I’m a product engineer based in Nigeria, working remotely. I’ve shipped products across fintech, proptech, SaaS, edtech and Web3 audio — and I care about performance, accessibility and clean handoffs.'
+                        description='I’m a product engineer working remotely. I’ve shipped products across fintech, proptech, SaaS, edtech and Web3 audio — and I care about performance, accessibility and clean handoffs.'
                     />
                     <div className='flex items-center justify-between gap-[10px] max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
                         <div className='notch-portrait relative aspect-[584/730] w-full max-w-[584px] max-lg:mx-auto'>

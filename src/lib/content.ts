@@ -8,7 +8,7 @@ export const SITE = {
     name: 'Blessing Onuoha',
     role: 'Product Engineer',
     email: 'contact@blessingonuoha.dev',
-    location: 'Nigeria · Open to Remote',
+    location: 'Open to Remote',
     tagline: 'I build fast, accessible products for the web.',
     calendly: 'https://calendly.com/blessing_devhub/one-on-one-meeting',
     resume: '/001_BLESSING_ONUOHA_RESUME.pdf',
@@ -354,7 +354,7 @@ export const EXPERIENCE: Role[] = [
     {
         title: 'Frontend Engineer',
         company: 'Deveote',
-        place: 'Lagos (Contract)',
+        place: 'Lagos, Nigeria (Contract)',
         period: 'March 2025 – Present',
         bullets: [
             'Led frontend development for Nestrovar, a talent-employer matching platform for African tech talent, with standardized candidate profiles and AI-driven shortlisting for employers.',
@@ -365,7 +365,7 @@ export const EXPERIENCE: Role[] = [
     {
         title: 'Fullstack Web3 Engineer',
         company: 'Jamit',
-        place: 'Lagos (Contract)',
+        place: 'Lagos, Nigeria (Contract)',
         period: 'June 2023 – May 2026',
         bullets: [
             'Built Studio Campus, a studio booking system with calendar availability, room reservations and Stripe/Paystack online payments, contributing to a 65% increase in revenue (per internal revenue reporting).',
