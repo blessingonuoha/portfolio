@@ -56,7 +56,7 @@ export default function HomePage() {
                                 </Link>
                             </div>
                         </div>
-                        <div className='relative w-full max-w-[631px] overflow-hidden rounded-[20px] max-lg:max-w-full max-md:rounded-xl'>
+                        <div className='notch-hero relative aspect-[631/560] w-full max-w-[631px] max-lg:max-w-full'>
                             <RevealImage
                                 src={PROJECTS[0].images?.[0] ?? '/projects/jamit-app-1.webp'}
                                 alt='Jamit web app, a project built by Blessing Onuoha'
@@ -64,7 +64,7 @@ export default function HomePage() {
                                 height={560}
                                 priority
                                 sizes='(max-width: 991px) 100vw, 631px'
-                                className='aspect-[631/560] max-md:aspect-[4/3] [&_img]:object-cover [&_img]:object-top [&_img]:!h-full'
+                                className='h-full [&_img]:object-cover [&_img]:object-top [&_img]:!h-full'
                             />
                         </div>
                     </div>
@@ -95,14 +95,14 @@ export default function HomePage() {
                         description='I’m a product engineer based in Nigeria, working remotely. I’ve shipped products across fintech, proptech, SaaS, edtech and Web3 audio — and I care about performance, accessibility and clean handoffs.'
                     />
                     <div className='flex items-center justify-between gap-[10px] max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
-                        <div className='relative w-full max-w-[584px] max-lg:max-w-full'>
+                        <div className='notch-portrait relative aspect-[584/730] w-full max-w-[584px] max-lg:mx-auto'>
                             <RevealImage
                                 src='/gallery/my-linkedin-profile.jpg'
                                 alt={`Portrait of ${SITE.name}`}
                                 width={1024}
                                 height={1280}
                                 sizes='(max-width: 991px) 100vw, 584px'
-                                className='rounded-[20px] max-md:rounded-xl max-lg:aspect-[4/3] max-lg:[&_img]:!h-full max-lg:[&_img]:object-cover max-lg:[&_img]:object-top'
+                                className='h-full [&_img]:!h-full [&_img]:object-cover [&_img]:object-top'
                             />
                         </div>
                         <div className='flex w-full max-w-[630px] flex-col gap-[50px] max-lg:max-w-full max-md:gap-10 max-[480px]:gap-[30px]'>
