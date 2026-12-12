@@ -7,7 +7,7 @@ type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 export const SITE = {
     name: 'Blessing Onuoha',
     role: 'Product Engineer',
-    email: 'blessingonuoha.dev@gmail.com',
+    email: 'contact@blessingonuoha.dev',
     location: 'Nigeria · Open to Remote',
     tagline: 'I build fast, accessible products for the web.',
     calendly: 'https://calendly.com/blessing_devhub/one-on-one-meeting',
@@ -44,7 +44,7 @@ export const SOCIALS: Social[] = [
         href: 'https://linkedin.com/in/blessing-onuoha-4b92a28a',
         icon: LinkedinIcon,
     },
-    { label: 'Email', href: 'mailto:blessingonuoha.dev@gmail.com', icon: Mail },
+    { label: 'Email', href: 'mailto:contact@blessingonuoha.dev', icon: Mail },
 ];
 
 export type Stat = { value: string; label: string };
