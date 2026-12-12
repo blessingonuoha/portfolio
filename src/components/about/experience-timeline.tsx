@@ -4,7 +4,7 @@ import { EDUCATION, EXPERIENCE } from '@/lib/content';
 /** Work history and education, straight from the CV. */
 export function ExperienceTimeline() {
     return (
-        <section className='section pt-0' aria-labelledby='experience-title'>
+        <section className='section pb-0' aria-labelledby='experience-title'>
             <div className='container-r'>
                 <SectionHeader
                     className='justify-center text-center [&_p]:mx-auto'
