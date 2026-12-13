@@ -60,7 +60,10 @@ export default function HomePage() {
                                     fintech dashboards.
                                 </p>
                             </div>
-                            <div className='hero-rise flex items-center gap-6 max-lg:justify-center max-md:gap-4' style={{ '--d': '340ms' } as React.CSSProperties}>
+                            <div
+                                className='hero-rise flex items-center gap-6 max-lg:justify-center max-md:gap-4'
+                                style={{ '--d': '340ms' } as React.CSSProperties}
+                            >
                                 <SiteButton href='/contact' arrow>
                                     Hire Me
                                 </SiteButton>
@@ -99,7 +102,10 @@ export default function HomePage() {
                     <Pinwheel className='pinwheel-spin pinwheel-spin-rev size-full' color='var(--ink)' />
                 </div>
                 <div className='container-r relative'>
-                    <div className='pointer-events-none absolute -z-10 -top-4 -left-[98px] size-[320px] max-lg:-left-16 max-lg:size-[240px] max-md:-top-6 max-md:-left-12 max-md:size-[130px]' aria-hidden>
+                    <div
+                        className='pointer-events-none absolute -z-10 -top-4 -left-[98px] size-[320px] max-lg:-left-16 max-lg:size-[240px] max-md:-top-6 max-md:-left-12 max-md:size-[130px]'
+                        aria-hidden
+                    >
                         <Pinwheel className='pinwheel-spin size-full' />
                     </div>
                     <SectionTitle
@@ -173,13 +179,13 @@ export default function HomePage() {
 
             {/* 5 · Portfolio — sticky section, strip scrolls horizontally (>991px) */}
             <section className='section'>
-                <PortfolioStrip header={<SectionTitle subtitle='Portfolio' title='Explore my real work' className='!mb-12 max-lg:!mb-10' />}>
+                <PortfolioStrip header={<SectionTitle subtitle='Portfolio' title='Explore my real work' className='!mb-8 max-lg:!mb-10' />}>
                     {featured.map((p, i) => (
                         <PortfolioCard
                             key={p.title}
                             project={p}
                             index={i}
-                            className='min-[992px]:motion-safe:mr-6 min-[992px]:motion-safe:w-[900px] min-[992px]:motion-safe:shrink-0'
+                            className='min-[992px]:motion-safe:mr-6 min-[992px]:motion-safe:w-[clamp(560px,calc((100vh_-_400px)/0.6),900px)] min-[992px]:motion-safe:shrink-0'
                             mediaClassName='min-[992px]:motion-safe:aspect-[900/540]'
                         />
                     ))}
@@ -204,7 +210,7 @@ export default function HomePage() {
                                 description='A simple, transparent process from first call to launch.'
                             />
                             <SiteButton href='/contact' arrow>
-                                Start Projects
+                                Start Project
                             </SiteButton>
                         </div>
                         <ProcessStack>

@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { isCalendlyUrl, loadCalendly, openCalendlyPopup } from '@/lib/calendly';
 
 type Variant = 'dark' | 'coral' | 'white' | 'outline';
 
@@ -47,7 +50,18 @@ export function SiteButton({ href, children, variant = 'dark', arrow = false, cl
     );
     const cls = cn('group/btn inline-block', className);
     return isExternal ? (
-        <a href={href} className={cls} target={href.startsWith('http') ? '_blank' : undefined} rel='noopener noreferrer'>
+        <a
+            href={href}
+            className={cls}
+            target={href.startsWith('http') ? '_blank' : undefined}
+            rel='noopener noreferrer'
+            {...(isCalendlyUrl(href)
+                ? {
+                      onPointerEnter: () => void loadCalendly().catch(() => {}),
+                      onClick: (e: React.MouseEvent) => openCalendlyPopup(e, href),
+                  }
+                : {})}
+        >
             {inner}
         </a>
     ) : (

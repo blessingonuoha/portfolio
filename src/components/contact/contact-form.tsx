@@ -3,40 +3,29 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SITE } from '@/lib/content';
 import { SectionHeader } from '@/components/site/section-header';
+import { PhoneInput } from '@/components/site/phone-input';
 import { cn } from '@/lib/utils';
 
-type Values = { name: string; email: string; phone: string; budget: string; message: string };
+type Values = { name: string; email: string; phone: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
 
-const EMPTY: Values = { name: '', email: '', phone: '', budget: '', message: '' };
+const EMPTY: Values = { name: '', email: '', phone: '', message: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^\+[1-9]\d{6,14}$/;
 
 function validate(v: Values): Errors {
     const e: Errors = {};
     if (!v.name.trim()) e.name = 'Please enter your name.';
     if (!v.email.trim()) e.email = 'Please enter your email.';
     else if (!EMAIL_RE.test(v.email.trim())) e.email = 'Please enter a valid email address.';
-    if (!v.budget.trim()) e.budget = 'Please tell me your budget.';
+    if (v.phone.trim() && !PHONE_RE.test(v.phone.trim()))
+        e.phone = 'Pick a country code and enter a valid phone number.';
     if (!v.message.trim()) e.message = 'Please write a short message.';
     return e;
 }
 
-function buildMailto(v: Values) {
-    const subject = `Project inquiry from ${v.name.trim()}`;
-    const lines = [
-        `Name: ${v.name.trim()}`,
-        `Email: ${v.email.trim()}`,
-        ...(v.phone.trim() ? [`Phone: ${v.phone.trim()}`] : []),
-        `Budget: ${v.budget.trim()}`,
-        '',
-        'Inquiry:',
-        v.message.trim(),
-    ];
-    return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-}
-
 const fieldBase =
-    'block w-full rounded-xl border border-ink/20 bg-white px-[18px] text-[14px] text-[#5b5e62] placeholder:text-[#5b5e62] outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-ink/40 max-[992px]:px-[14px] aria-[invalid=true]:border-red-600';
+    'block w-full rounded-xl border border-ink/20 bg-white px-[18px] text-[14px] text-[#5b5e62] placeholder:text-[#5b5e62] outline-none transition-colors focus:border-coral focus-visible:!outline-none max-[992px]:px-[14px] aria-[invalid=true]:border-red-600';
 const inputCls = cn(fieldBase, 'h-[52px] max-[992px]:h-12 max-[480px]:h-[46px] max-[480px]:rounded-[10px]');
 const textareaCls = cn(
     fieldBase,
@@ -75,6 +64,7 @@ export function ContactForm() {
     const [errors, setErrors] = useState<Errors>({});
     const [sent, setSent] = useState(false);
     const [failed, setFailed] = useState(false);
+    const [sending, setSending] = useState(false);
     const statusRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -95,21 +85,30 @@ export function ContactForm() {
         'aria-describedby': errors[k] ? `${id}-error` : undefined,
     });
 
-    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (sending) return;
         setFailed(false);
         const found = validate(values);
         setErrors(found);
         if (Object.keys(found).length > 0) {
-            const first = (['name', 'email', 'budget', 'message'] as const).find((k) => found[k]);
+            const first = (['name', 'email', 'phone', 'message'] as const).find((k) => found[k]);
             if (first) document.getElementById(`contact-${first}`)?.focus();
             return;
         }
+        setSending(true);
         try {
-            window.location.href = buildMailto(values);
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...values, website: new FormData(e.currentTarget).get('website') ?? '' }),
+            });
+            if (!res.ok) throw new Error('send failed');
             setSent(true);
         } catch {
             setFailed(true);
+        } finally {
+            setSending(false);
         }
     };
 
@@ -125,14 +124,9 @@ export function ContactForm() {
 
             {sent ? (
                 <div role='status' ref={statusRef} tabIndex={-1} className='rounded-xl bg-white p-6 text-center outline-none'>
-                    <p className='mb-2 text-[20px] font-bold text-ink'>Thanks, your email draft is ready.</p>
+                    <p className='mb-2 text-[20px] font-bold text-ink'>Thanks, your message is on its way.</p>
                     <p className='text-[14px] leading-[150%] text-gray'>
-                        This site has no server, so your message was not sent yet. It opened a pre-filled draft in your
-                        mail app. Press send there to deliver it to {SITE.email}. Nothing happened? Email me directly at{' '}
-                        <a className='underline' href={`mailto:${SITE.email}`}>
-                            {SITE.email}
-                        </a>
-                        .
+                        I received your message and will reply to {values.email.trim()} soon.
                     </p>
                     <button
                         type='button'
@@ -147,7 +141,7 @@ export function ContactForm() {
                     </button>
                 </div>
             ) : (
-                <form onSubmit={onSubmit} noValidate className='flex flex-col gap-[22px] max-[992px]:gap-4'>
+                <form onSubmit={onSubmit} noValidate className='relative flex flex-col gap-[22px] max-[992px]:gap-4'>
                     <div className='flex justify-between gap-[30px] max-[992px]:gap-4 max-[480px]:flex-col max-[480px]:gap-[10px]'>
                         <Field id='contact-name' label='Name*' error={errors.name}>
                             <input {...props('name', 'contact-name')} type='text' autoComplete='name' maxLength={256} placeholder='Your full name' className={inputCls} />
@@ -157,24 +151,33 @@ export function ContactForm() {
                         </Field>
                     </div>
                     <div className='flex justify-between gap-[30px] max-[992px]:gap-4 max-[480px]:flex-col max-[480px]:gap-[10px]'>
-                        <Field id='contact-phone' label='Phone Number (optional)'>
-                            <input {...props('phone', 'contact-phone')} type='tel' autoComplete='tel' maxLength={256} placeholder='Optional' className={inputCls} />
-                        </Field>
-                        <Field id='contact-budget' label='Budget*' error={errors.budget}>
-                            <input {...props('budget', 'contact-budget')} type='text' maxLength={256} placeholder='Type your budget' className={inputCls} />
+                        <Field id='contact-phone' label='Phone Number (optional)' error={errors.phone}>
+                            <PhoneInput
+                                id='contact-phone'
+                                name='phone'
+                                value={values.phone}
+                                onChange={(p) => {
+                                    setValues((v) => ({ ...v, phone: p.fullNumber }));
+                                    if (errors.phone) setErrors((v) => ({ ...v, phone: undefined }));
+                                }}
+                                aria-invalid={errors.phone ? true : undefined}
+                                aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                            />
                         </Field>
                     </div>
+                    <input type='text' name='website' tabIndex={-1} autoComplete='off' aria-hidden className='absolute -left-[9999px] h-0 w-0 opacity-0' />
                     <Field id='contact-message' label='Inquiry about*' error={errors.message}>
                         <textarea {...props('message', 'contact-message')} maxLength={5000} placeholder='Write your message' className={textareaCls} />
                     </Field>
                     <div>
                         <button
                             type='submit'
-                            className='group/btn h-[55px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-[5px] bg-ink px-6 text-[18px] text-white max-[992px]:h-12 max-[992px]:px-5 max-[480px]:h-[46px]'
+                            disabled={sending}
+                            className='group/btn h-[55px] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-[5px] bg-ink px-6 text-[18px] text-white max-[992px]:h-12 max-[992px]:px-5 max-[480px]:h-[46px]'
                         >
                             <span className='relative flex overflow-hidden'>
                                 <span className='block transition-transform duration-300 ease-out group-hover/btn:-translate-y-full'>
-                                    Send Message
+                                    {sending ? 'Sending...' : 'Send Message'}
                                 </span>
                                 <span
                                     aria-hidden
@@ -184,13 +187,9 @@ export function ContactForm() {
                                 </span>
                             </span>
                         </button>
-                        <p className='mt-3 text-[13px] leading-[150%] text-gray'>
-                            There is no server behind this form. Sending opens a pre-filled email in your mail app,
-                            addressed to {SITE.email}, for you to review and send.
-                        </p>
                         {failed && (
                             <p role='alert' className='mt-2 rounded-lg bg-[#ffdede] p-3 text-[14px] text-red-800'>
-                                Oops! Something went wrong while opening your mail app. Please email me at {SITE.email}.
+                                Oops! Your message could not be sent. Please try again or email me at {SITE.email}.
                             </p>
                         )}
                     </div>

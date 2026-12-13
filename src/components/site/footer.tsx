@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { FOOTER_LINKS, SITE, SOCIALS } from '@/lib/content';
 import { FooterPixels } from './footer-pixels';
+import { CalendlyLink } from '@/components/contact/calendly-link';
+import { isCalendlyUrl } from '@/lib/calendly';
 
 function Col({ title, links }: { title: string; links: { label: string; href: string }[] }) {
     return (
@@ -9,13 +11,19 @@ function Col({ title, links }: { title: string; links: { label: string; href: st
             <ul className='flex flex-col gap-3'>
                 {links.map((l) => (
                     <li key={l.label}>
-                        <Link
-                            href={l.href}
-                            className='text-[18px] text-white/70 transition-colors hover:text-white'
-                            {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        >
-                            {l.label}
-                        </Link>
+                        {isCalendlyUrl(l.href) ? (
+                            <CalendlyLink url={l.href} className='text-[18px] text-white/70 transition-colors hover:text-white'>
+                                {l.label}
+                            </CalendlyLink>
+                        ) : (
+                            <Link
+                                href={l.href}
+                                className='text-[18px] text-white/70 transition-colors hover:text-white'
+                                {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            >
+                                {l.label}
+                            </Link>
+                        )}
                     </li>
                 ))}
             </ul>

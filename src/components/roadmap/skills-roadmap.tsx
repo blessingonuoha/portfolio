@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { SectionTitle } from '@/components/home/section-title';
-import { DESKTOP, MOBILE, ROADMAP_SKILLS, fractionAtWeight, sampleRoad } from './roadmap-data';
+import { DESKTOP, MOBILE, ROADMAP_SKILLS, fractionAtWeight, sampleRoad, weightAtFraction } from './roadmap-data';
 import { Sticker } from './stickers';
 
 function useMedia(query: string, serverValue: boolean) {
@@ -69,7 +69,12 @@ export function SkillsRoadmap() {
         const stage = stageRef.current;
         if (!stage) return;
         const r = stage.getBoundingClientRect();
-        const y = window.scrollY + r.top + (layout.nodes[i].y / layout.vh) * r.height - window.innerHeight * 0.4;
+        const top = window.scrollY + r.top;
+        const labelY = top + (layout.nodes[i].y / layout.vh) * r.height - window.innerHeight * 0.4;
+        // the stop only activates once the marker (at the 60% line) has reached it
+        const wf = weightAtFraction(layout.road, layout.nodes[i].at);
+        const activateY = top + wf * r.height - window.innerHeight * 0.6 + 4;
+        const y = Math.max(labelY, activateY);
         window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
     };
 

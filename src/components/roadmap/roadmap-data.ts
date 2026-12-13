@@ -133,6 +133,16 @@ export function sampleRoad(road: Road, f: number) {
     };
 }
 
+/** Scroll-weight fraction at arc-length fraction f (inverse of fractionAtWeight). */
+export function weightAtFraction(road: Road, f: number) {
+    const target = Math.min(1, Math.max(0, f)) * road.total;
+    const i = indexAt(road.pts, 'l', target);
+    const a = road.pts[i - 1];
+    const b = road.pts[i];
+    const k = (target - a.l) / (b.l - a.l || 1);
+    return (a.w + (b.w - a.w) * k) / road.totalW;
+}
+
 /** Arc-length fraction for a scroll-weight fraction wf ∈ [0, 1]. */
 export function fractionAtWeight(road: Road, wf: number) {
     const target = Math.min(1, Math.max(0, wf)) * road.totalW;
@@ -248,12 +258,12 @@ export const DESKTOP: Layout = {
     captionCqw: 1.22,
     captionMaxCqw: 26,
     nodes: nodes(desktopRoad, [
-        [600, bandY(0), -3, turnX(0), bandY(0)], // Product thinking
-        [1000, bandY(1), 2, turnX(1), bandY(1)], // System design
-        [600, bandY(2), -2, turnX(2), bandY(2)], // Frontend craft
-        [1000, bandY(3), 3, turnX(3), bandY(3)], // Web3 & security
-        [600, bandY(4), -3, turnX(4), bandY(4)], // Testing & quality
-        [800, 2900, 2, 800, 2650], // Ship & learn
+        [600, bandY(0), -3, turnX(0), bandY(0) - 200], // Product thinking
+        [1000, bandY(1), 2, turnX(1), bandY(1) - 200], // System design
+        [600, bandY(2), -2, turnX(2), bandY(2) - 200], // Frontend craft
+        [1000, bandY(3), 3, turnX(3), bandY(3) - 200], // Web3 & security
+        [600, bandY(4), -3, turnX(4), bandY(4) - 200], // Testing & quality
+        [800, 2900, 2, 800, 2450], // Ship & learn
     ]),
 };
 
@@ -271,11 +281,11 @@ export const MOBILE: Layout = {
     captionCqw: 3.4,
     captionMaxCqw: 66,
     nodes: nodes(mobileRoad, [
-        [200, mBand(0), -2, mTurn(0), mBand(0)],
-        [200, mBand(1), 2, mTurn(1), mBand(1)],
-        [200, mBand(2), -2, mTurn(2), mBand(2)],
-        [200, mBand(3), 2, mTurn(3), mBand(3)],
-        [200, mBand(4), -2, mTurn(4), mBand(4)],
-        [200, 2330, 2, 200, 2120],
+        [200, mBand(0), -2, mTurn(0), mBand(0) - 150],
+        [200, mBand(1), 2, mTurn(1), mBand(1) - 150],
+        [200, mBand(2), -2, mTurn(2), mBand(2) - 150],
+        [200, mBand(3), 2, mTurn(3), mBand(3) - 150],
+        [200, mBand(4), -2, mTurn(4), mBand(4) - 150],
+        [200, 2330, 2, 200, 1970],
     ]),
 };

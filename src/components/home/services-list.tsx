@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '@/lib/content';
+import { StaggerIn } from '@/components/site/stagger-in';
 
 /**
  * Template services list (a-4): ink rows with a dashed-feel divider. On hover
@@ -8,7 +9,7 @@ import { SERVICES } from '@/lib/content';
  */
 export function ServicesList() {
     return (
-        <div className='border-t border-[#f6f6f633]'>
+        <StaggerIn className='border-t border-[#f6f6f633]'>
             {SERVICES.map((service, i) => (
                 <Link
                     key={service.slug}
@@ -38,6 +39,6 @@ export function ServicesList() {
                     </div>
                 </Link>
             ))}
-        </div>
+        </StaggerIn>
     );
 }

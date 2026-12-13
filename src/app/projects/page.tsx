@@ -22,7 +22,7 @@ export default function ProjectsPage() {
             >
                 <div className='mt-3 flex flex-wrap items-center gap-6 pt-6 max-[480px]:gap-3'>
                     <SiteButton href='/contact' variant='dark'>
-                        Start Projects
+                        Start Project
                     </SiteButton>
                     <SiteButton href={SITE.calendly} variant='coral'>
                         Book a Free Call
@@ -44,7 +44,10 @@ export default function ProjectsPage() {
                     }
                 >
                     {PROJECTS.map((project, i) => (
-                        <div key={project.title} className='min-[992px]:mr-6 min-[992px]:w-[clamp(520px,calc((100vh-400px)*1.3333),900px)] min-[992px]:flex-none'>
+                        <div
+                            key={project.title}
+                            className='min-[992px]:mr-6 min-[992px]:w-[clamp(520px,calc((100vh-400px)*1.3333),900px)] min-[992px]:flex-none'
+                        >
                             <PortfolioCard project={project} index={i} />
                         </div>
                     ))}

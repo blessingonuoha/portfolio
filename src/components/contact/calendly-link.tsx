@@ -1,34 +1,22 @@
 'use client';
 
-import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { loadCalendly, openCalendlyPopup } from '@/lib/calendly';
 
-declare global {
-    interface Window {
-        Calendly?: { initPopupWidget: (options: { url: string }) => void };
-    }
-}
-
-/** Opens the Calendly popup; falls back to a normal link if the widget has not loaded. */
+/** Opens the Calendly booking popup in-page; falls back to a new tab if the widget cannot load. */
 export function CalendlyLink({ url, className, children }: { url: string; className?: string; children: ReactNode }) {
+    const warm = () => void loadCalendly().catch(() => {});
     return (
-        <>
-            <link rel='stylesheet' href='https://assets.calendly.com/assets/external/widget.css' />
-            <Script src='https://assets.calendly.com/assets/external/widget.js' strategy='lazyOnload' />
-            <a
-                href={url}
-                target='_blank'
-                rel='noopener noreferrer'
-                className={className}
-                onClick={(e) => {
-                    if (window.Calendly) {
-                        e.preventDefault();
-                        window.Calendly.initPopupWidget({ url });
-                    }
-                }}
-            >
-                {children}
-            </a>
-        </>
+        <a
+            href={url}
+            target='_blank'
+            rel='noopener noreferrer'
+            className={className}
+            onPointerEnter={warm}
+            onFocus={warm}
+            onClick={(e) => openCalendlyPopup(e, url)}
+        >
+            {children}
+        </a>
     );
 }

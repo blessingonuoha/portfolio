@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Pinwheel } from '@/components/site/pinwheel';
 import { cn } from '@/lib/utils';
 
 export type HeroSlide = { title: string; category: string; href: string; src: string };
@@ -59,10 +58,6 @@ export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
             className='hero-stage hero-rise group/stage relative aspect-[631/560] w-full max-w-[631px] [container-type:inline-size] max-lg:max-w-full'
             style={{ '--d': '250ms' } as React.CSSProperties}
         >
-            <div className='pointer-events-none absolute -top-[70px] -right-[60px] size-[240px] max-md:-top-8 max-md:-right-6 max-md:size-[130px]' aria-hidden>
-                <Pinwheel className='pinwheel-spin size-full' />
-            </div>
-
             <div className='hero-tilt absolute inset-0'>
                 <div className='notch-hero absolute inset-0 bg-ink'>
                     {slides.map((s, i) => (
