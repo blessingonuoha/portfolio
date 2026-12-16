@@ -394,3 +394,64 @@
   .hero-sheets-blob .hero-sheet-1 { inset: -1rem -0.8rem -0.8rem -1rem; }
   .hero-sheets-blob .hero-sheet-2 { inset: -0.5rem -0.4rem -0.4rem -0.5rem; }
 }
+
+/* ============================================================
+   Masked-window page transition (every route change, via app/template.tsx).
+   The About page rises from a point at the bottom-centre as a floating rounded window, then expands to fill the viewport while the old page drifts up and dims (after osmo.supply's "Masked Window" transition). Easing is baked into the clip-path keyframes so the path is smooth.
+   Back/forward navigations animate too. Class: .page-window-root wraps each page in app/template.tsx.
+   ============================================================ */
+::view-transition-group(site-nav) { animation: none; z-index: 100; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
+
+::view-transition-group(.page-window) { animation: none; }
+::view-transition-old(.page-window) { display: none; }
+::view-transition-new(.page-window) {
+  animation: page-window-open 1300ms linear both;
+  will-change: clip-path;
+}
+/* The shell of the incoming page (everything but the masked content) stays hidden; the old page recedes underneath. */
+:root:active-view-transition::view-transition-new(root) { animation: none; opacity: 0; }
+:root:active-view-transition::view-transition-old(root) {
+  animation: page-window-recede 1300ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+}
+/* During the transition only, the page is captured as a viewport-sized window instead of a multi-thousand-px texture:
+   far cheaper to rasterise, so the clip animation stays on the compositor and doesn't drop frames. */
+:root:active-view-transition .page-window-root { flex: none; height: 100vh; overflow: hidden; }
+@keyframes page-window-open {
+  0.00% { clip-path: inset(100.00% 50.00% 0.00% 50.00% round 40.0px); }
+  4.17% { clip-path: inset(99.75% 49.93% 0.14% 49.93% round 40.0px); }
+  8.33% { clip-path: inset(98.95% 49.70% 0.57% 49.70% round 40.0px); }
+  12.50% { clip-path: inset(97.50% 49.28% 1.33% 49.28% round 40.0px); }
+  16.67% { clip-path: inset(95.29% 48.63% 2.46% 48.63% round 40.0px); }
+  20.83% { clip-path: inset(92.18% 47.72% 3.95% 47.72% round 39.9px); }
+  25.00% { clip-path: inset(88.01% 46.46% 5.81% 46.46% round 39.8px); }
+  29.17% { clip-path: inset(82.54% 44.78% 7.96% 44.78% round 39.6px); }
+  33.33% { clip-path: inset(75.51% 42.55% 10.25% 42.55% round 39.1px); }
+  37.50% { clip-path: inset(66.63% 39.60% 12.40% 39.60% round 38.3px); }
+  41.67% { clip-path: inset(55.70% 35.72% 13.85% 35.72% round 36.7px); }
+  45.83% { clip-path: inset(42.99% 30.78% 13.84% 30.78% round 34.1px); }
+  50.00% { clip-path: inset(29.94% 25.00% 11.88% 25.00% round 30.0px); }
+  54.17% { clip-path: inset(18.95% 19.22% 8.64% 19.22% round 24.8px); }
+  58.33% { clip-path: inset(11.30% 14.28% 5.54% 14.28% round 19.6px); }
+  62.50% { clip-path: inset(6.51% 10.40% 3.26% 10.40% round 14.9px); }
+  66.67% { clip-path: inset(3.65% 7.45% 1.80% 7.45% round 11.0px); }
+  70.83% { clip-path: inset(1.96% 5.22% 0.93% 5.22% round 7.9px); }
+  75.00% { clip-path: inset(1.00% 3.54% 0.44% 3.54% round 5.5px); }
+  79.17% { clip-path: inset(0.47% 2.28% 0.19% 2.28% round 3.6px); }
+  83.33% { clip-path: inset(0.19% 1.37% 0.07% 1.37% round 2.2px); }
+  87.50% { clip-path: inset(0.06% 0.72% 0.02% 0.72% round 1.1px); }
+  91.67% { clip-path: inset(0.01% 0.30% 0.00% 0.30% round 0.5px); }
+  95.83% { clip-path: inset(0.00% 0.07% 0.00% 0.07% round 0.1px); }
+  100.00% { clip-path: inset(0.00% 0.00% 0.00% 0.00% round 0.0px); }
+}
+@keyframes page-window-recede {
+  from { transform: translateY(0); filter: brightness(1); }
+  to   { transform: translateY(-12vh); filter: brightness(0.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page-window),
+  :root:active-view-transition::view-transition-old(root) { animation-duration: 0.01ms !important; }
+}

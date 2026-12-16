@@ -14,6 +14,12 @@ const STEP = 360 / SLOTS;
 const RADIUS = 3.2;
 /** Idle rotation speed, degrees per second (negative: cards travel right → left). */
 const IDLE_SPEED = -3.2;
+/** Entrance: the ring starts this many degrees ahead and spins in at ~INTRO_SPEED °/s extra, decaying exponentially into the idle speed
+ *  (time constant INTRO_TAU) — one continuous motion, so there is no point where it appears to stop and restart. */
+const INTRO_SPEED = 80;
+const INTRO_TAU = 0.9;
+const INTRO_DELAY = 0.45; // wait for the wrapper's fade/rise-in (see --d) so the fast part isn't spent invisible
+const REST_ROT = -6; // final resting offset: a card sits just left of centre, slightly tilted
 
 /**
  * Radial card marquee: project cards sit on a huge circle whose centre is far below the section, so only the top arc is visible.
@@ -32,9 +38,9 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
         if (!stageEl || !ringEl) return;
 
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let rot = -6; // start with a card sitting just left of centre, slightly tilted
-        let vel = reduce ? 0 : IDLE_SPEED;
-        let intro = reduce ? 1 : 0;
+        let rot = reduce ? REST_ROT : REST_ROT + INTRO_SPEED * INTRO_TAU;
+        let vel = reduce ? 0 : IDLE_SPEED - INTRO_SPEED;
+        let clock = 0; // seconds since mount, drives the entrance
         let hovered = false;
         let dragging = false;
         let visible = true;
@@ -50,17 +56,18 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
         let pointerId = -1;
 
         const paint = () => {
-            const ease = 1 - Math.pow(1 - intro, 4);
-            ringEl.style.transform = `rotate(${(rot + (1 - ease) * 70).toFixed(3)}deg)`;
+            ringEl.style.transform = `rotate(${rot.toFixed(3)}deg)`;
         };
 
         const tick = (now: number) => {
             const dt = Math.min(0.05, (now - last) / 1000 || 0);
             last = now;
-            if (intro < 1) intro = Math.min(1, intro + dt / 2);
-            if (!dragging) {
+            clock += dt;
+            if (!dragging && (reduce || clock >= INTRO_DELAY)) {
+                const entering = clock < INTRO_DELAY + INTRO_TAU * 4;
                 const target = reduce ? 0 : hovered ? IDLE_SPEED * 0.25 : IDLE_SPEED;
-                vel += (target - vel) * Math.min(1, dt * 2.2);
+                // Exponential relaxation toward the target speed: slow rate during the entrance, snappier afterwards (hover, release).
+                vel += (target - vel) * Math.min(1, dt * (entering ? 1 / INTRO_TAU : 2.2));
                 rot += vel * dt;
             }
             paint();
@@ -190,8 +197,6 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
                         {Array.from({ length: SLOTS }, (_, i) => {
                             const card = cards[i % cards.length];
                             const duplicate = i >= cards.length;
-                            // Cards starting near the top of the ring are visible on first paint.
-                            const nearTop = i <= 4 || i >= SLOTS - 4;
                             return (
                                 <Link
                                     key={i}
@@ -201,7 +206,7 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
                                     tabIndex={duplicate ? -1 : undefined}
                                     aria-hidden={duplicate || undefined}
                                     aria-label={duplicate ? undefined : `${card.title} — ${card.category}`}
-                                    className='group/card absolute flex flex-col overflow-hidden bg-[linear-gradient(165deg,#2a2a2c_0%,#161617_55%,#101011_100%)] p-[3.5%] pb-0 text-white shadow-[0_30px_60px_-28px_rgba(20,20,20,0.7),inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-white/10 transition-shadow duration-500 ring-inset hover:shadow-[0_36px_70px_-26px_rgba(255,122,82,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] [border-radius:clamp(10px,calc(var(--w)*0.055),24px)]'
+                                    className='group/card absolute flex flex-col overflow-hidden bg-[linear-gradient(165deg,#2a2a2c_0%,#161617_55%,#101011_100%)] p-[3.5%] pb-0 text-white shadow-[0_30px_60px_-28px_rgba(20,20,20,0.7),inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-white/10 transition-shadow duration-500 ring-inset [border-radius:clamp(10px,calc(var(--w)*0.055),24px)]'
                                     style={{
                                         width: 'var(--w)',
                                         height: 'var(--h)',
@@ -210,20 +215,18 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
                                         transform: `rotate(${(i * STEP).toFixed(3)}deg) translateY(calc(var(--r) * -1))`,
                                     }}
                                 >
-                                    <span className='relative block aspect-[3/2] w-full flex-none overflow-hidden bg-white/10 ring-1 ring-white/10 ring-inset [border-radius:clamp(6px,calc(var(--w)*0.035),14px)]'>
+                                    <span className='relative block aspect-[3/2] w-full flex-none overflow-hidden bg-[#161617] ring-1 ring-white/10 ring-inset [border-radius:clamp(6px,calc(var(--w)*0.035),14px)]'>
                                         <Image
                                             src={card.src}
                                             alt=''
                                             width={460}
                                             height={307}
                                             draggable={false}
-                                            loading={nearTop ? 'eager' : 'lazy'}
+                                            loading='eager'
                                             sizes='(max-width: 991px) 190px, 460px'
                                             // Taller than its frame and top-anchored: the frame clips the bottom ~13% of the crop, where full-page screenshots often show the edge of the next section.
-                                            className='absolute top-0 left-0 h-[115%] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.06] [-webkit-user-drag:none]'
+                                            className='absolute top-0 -left-[3%] h-[115%] w-[106%] max-w-none object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.06] [-webkit-user-drag:none]'
                                         />
-                                        {/* Soft fade into the footer */}
-                                        <span aria-hidden className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent' />
                                     </span>
                                     <span className='flex min-h-0 flex-1 items-center justify-between gap-2 px-[1.5%]'>
                                         <span className='min-w-0'>

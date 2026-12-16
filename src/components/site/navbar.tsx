@@ -6,6 +6,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE } from '@/lib/content';
 import { cn } from '@/lib/utils';
+import { CalendlyLink } from '@/components/contact/calendly-link';
+
+const desktopCta =
+    'group/cta flex items-center gap-2 rounded-full bg-coral py-2.5 pr-3 pl-5 text-[15px] leading-none font-medium text-ink transition-colors duration-300 hover:bg-white max-lg:hidden';
+const mobileCta = 'mt-2 flex items-center justify-center gap-2 rounded-2xl bg-coral px-4 py-3.5 text-[16px] font-medium text-ink';
+const ctaArrow = (
+    <span className='flex size-6 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 group-hover/cta:rotate-45'>
+        <ArrowUpRight className='size-3.5' aria-hidden />
+    </span>
+);
 
 /**
  * Floating glass pill: sits detached from the top edge, dark translucent with a hairline border and a coral glow line.
@@ -23,6 +33,9 @@ export function Navbar() {
     const navRef = useRef<HTMLElement>(null);
     const indicator = useRef<HTMLSpanElement>(null);
     const links = useRef<(HTMLAnchorElement | null)[]>([]);
+
+    // On the contact page the header CTA books a call (Calendly popup) instead of linking back to the page we're on.
+    const onContact = pathname.startsWith('/contact');
 
     const isCurrent = useCallback((href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href)), [pathname]);
 
@@ -71,6 +84,7 @@ export function Navbar() {
                 'pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] sm:px-4 sm:pt-4',
                 hidden && !open && '-translate-y-[150%]',
             )}
+            style={{ viewTransitionName: 'site-nav' }}
         >
             <a
                 href='#main'
@@ -127,15 +141,17 @@ export function Navbar() {
                     </nav>
 
                     <div className='flex items-center gap-2'>
-                        <Link
-                            href='/contact'
-                            className='group/cta flex items-center gap-2 rounded-full bg-coral py-2.5 pr-3 pl-5 text-[15px] leading-none font-medium text-ink transition-colors duration-300 hover:bg-white max-lg:hidden'
-                        >
-                            Let’s talk
-                            <span className='flex size-6 items-center justify-center rounded-full bg-ink text-white transition-transform duration-300 group-hover/cta:rotate-45'>
-                                <ArrowUpRight className='size-3.5' aria-hidden />
-                            </span>
-                        </Link>
+                        {onContact ? (
+                            <CalendlyLink url={SITE.calendly} className={desktopCta}>
+                                Book a call
+                                {ctaArrow}
+                            </CalendlyLink>
+                        ) : (
+                            <Link href='/contact' className={desktopCta}>
+                                Let’s talk
+                                {ctaArrow}
+                            </Link>
+                        )}
                         <button
                             type='button'
                             onClick={() => setOpenPath(open ? null : pathname)}
@@ -173,13 +189,17 @@ export function Navbar() {
                             {isCurrent(item.href) && <span aria-hidden className='size-2 rounded-full bg-coral' />}
                         </Link>
                     ))}
-                    <Link
-                        href='/contact'
-                        className='mt-2 flex items-center justify-center gap-2 rounded-2xl bg-coral px-4 py-3.5 text-[16px] font-medium text-ink'
-                    >
-                        Let’s talk
-                        <ArrowUpRight className='size-4' aria-hidden />
-                    </Link>
+                    {onContact ? (
+                        <CalendlyLink url={SITE.calendly} className={mobileCta}>
+                            Book a call
+                            <ArrowUpRight className='size-4' aria-hidden />
+                        </CalendlyLink>
+                    ) : (
+                        <Link href='/contact' className={mobileCta}>
+                            Let’s talk
+                            <ArrowUpRight className='size-4' aria-hidden />
+                        </Link>
+                    )}
                 </nav>
             </div>
         </header>
