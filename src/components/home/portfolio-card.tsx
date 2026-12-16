@@ -32,6 +32,7 @@ export function PortfolioCard({
                         fill
                         sizes='(max-width: 767px) 100vw, 900px'
                         priority={index === 0}
+                        quality={90}
                         className='object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110 group-hover:duration-1000'
                     />
                 ) : (

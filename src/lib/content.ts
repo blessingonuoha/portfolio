@@ -41,7 +41,7 @@ export const SOCIALS: Social[] = [
     { label: 'GitHub', href: 'https://github.com/blessingonuoha', icon: GithubIcon },
     {
         label: 'LinkedIn',
-        href: 'https://linkedin.com/in/blessing-onuoha-4b92a28a',
+        href: 'https://linkedin.com/in/blessing-onuoha-dev',
         icon: LinkedinIcon,
     },
     { label: 'Email', href: 'mailto:contact@blessingonuoha.dev', icon: Mail },
@@ -90,6 +90,27 @@ export const PROJECTS: Project[] = [
         href: 'https://www.farashacrp.com',
         images: ['/projects/farasha-1.webp', '/projects/farasha-lead-1.webp', '/projects/farasha-lead-2.webp', '/projects/farasha-2.webp', '/projects/farasha-3.webp', '/projects/farasha-4.webp', '/projects/farasha-5.webp'],
         accent: 'from-emerald-500/30 via-teal-500/20 to-transparent',
+    },
+    {
+        title: 'Myora',
+        category: 'Healthtech · Admin Portal',
+        description:
+            'Operations admin portal for a digital health programme — member onboarding and engagement tracking, a clinical verification queue, reading escalations that flag out-of-range blood pressure and glucose, cohort and programme management, per-member meal plans, an audit trail, and passwordless one-time-code sign-in.',
+        year: '2026',
+        tags: ['Next.js', 'Admin Portal', 'Healthtech', 'Data Tables'],
+        href: 'https://admin.myora.health/',
+        images: ['/projects/myora-1.webp', '/projects/myora-2.webp', '/projects/myora-3.webp', '/projects/myora-4.webp'],
+        accent: 'from-teal-600/30 via-emerald-700/20 to-transparent',
+    },
+    {
+        title: 'Fitreps',
+        category: 'Fitness · AI Workout App',
+        description:
+            'Landing page and admin portal for an AI-powered workout app that builds personalised plans around a user’s goals, experience, schedule and equipment. The admin portal covers user, exercise and equipment management, a revenue and subscriber dashboard, platform analytics, per-user muscle recovery heatmaps, and an exercise library with video, instructions and goal-effectiveness ratings.',
+        year: '2026',
+        tags: ['Next.js', 'Admin Portal', 'Data Visualisation', 'Landing Page'],
+        images: ['/projects/fitreps-1.webp', '/projects/fitreps-2.webp', '/projects/fitreps-5.webp', '/projects/fitreps-6.webp', '/projects/fitreps-3.webp', '/projects/fitreps-4.webp'],
+        accent: 'from-lime-400/30 via-green-500/20 to-transparent',
     },
     {
         title: 'Briv Bank',
@@ -360,6 +381,8 @@ export const EXPERIENCE: Role[] = [
             'Led frontend development for Nestrovar, a talent-employer matching platform for African tech talent, with standardized candidate profiles and AI-driven shortlisting for employers.',
             'Built core Nestrovar features — profile creation with auto-fill, real-time application tracking, structured skill, experience and portfolio sections, employer dashboards and shortlisting workflows — streamlining hiring from weeks to hours.',
             'Built and launched a 3-interface (Student, Teacher and Admin) language-learning platform, Àwùjọ, supporting live one-on-one and group Yoruba instruction for learners across 3 continents.',
+            'Built the Fitreps landing page and admin portal for an AI-powered workout app — user, exercise and equipment management, a revenue and subscriber dashboard, and muscle-recovery heatmaps.',
+            'Built the Myora admin portal for a digital health programme — member onboarding and engagement dashboards, a clinical verification queue, reading escalations and per-member meal plans, with passwordless sign-in.',
         ],
     },
     {

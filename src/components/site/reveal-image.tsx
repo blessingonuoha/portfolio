@@ -53,6 +53,7 @@ export function RevealImage({
                 height={height}
                 priority={priority}
                 sizes={sizes}
+                quality={90}
                 className='reveal-img h-auto w-full'
             />
             <span aria-hidden className='reveal-half-l' />

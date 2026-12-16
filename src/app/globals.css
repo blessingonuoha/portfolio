@@ -313,6 +313,8 @@
 /* Notched frames (top-right and bottom-left steps with soft fillets). Constant aspect ratio keeps the radii true. */
 .notch-hero { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 631 560'><path d='M20 0H301.5A14 14 0 0 1 315.5 14V32A14 14 0 0 0 329.5 46H611A20 20 0 0 1 631 66V540A20 20 0 0 1 611 560H329.5A14 14 0 0 1 315.5 546V528A14 14 0 0 0 301.5 514H20A20 20 0 0 1 0 494V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
 .notch-portrait { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 584 730'><path d='M20 0H276A16 16 0 0 1 292 16V38A16 16 0 0 0 308 54H564A20 20 0 0 1 584 74V710A20 20 0 0 1 564 730H308A16 16 0 0 1 292 714V692A16 16 0 0 0 276 676H20A20 20 0 0 1 0 656V20A20 20 0 0 1 20 0Z'/></svg>") center / 100% 100% no-repeat; }
+/* Organic portrait frame (About section). */
+.blob-portrait { -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'><path d='M490 0C720 0 940 60 940 200C940 320 900 380 920 460C940 560 1000 620 1000 740C1000 900 930 1000 780 1000C600 1000 300 1000 130 985C70 975 60 900 50 800C40 700 0 600 0 440C0 300 50 220 60 140C80 50 250 0 490 0Z'/></svg>") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'><path d='M490 0C720 0 940 60 940 200C940 320 900 380 920 460C940 560 1000 620 1000 740C1000 900 930 1000 780 1000C600 1000 300 1000 130 985C70 975 60 900 50 800C40 700 0 600 0 440C0 300 50 220 60 140C80 50 250 0 490 0Z'/></svg>") center / 100% 100% no-repeat; }
 
 /* Hero: staggered rise-in, 3D tilt stage, rolling headline word, floating chips. */
 @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -334,4 +336,61 @@
   .hero-tilt { transform: none; }
   .hero-float, .hero-progress { animation: none; }
   .hero-word.is-leaving { display: none; }
+}
+
+/* About hero backdrop — replicates sculpt.clay.com's "sheets": two hand-drawn, masked colour layers (outer + inner) that
+   pop in behind a photo on hover. Masks are the site's own 520×210 squircle paths, stretched to the layer's box. */
+.hero-sheets {
+  --sheet-m1: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20520%20210%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0%2046.9408C0%2024.597%2018.2965%206.58122%2040.64%206.69066C60.1249%206.78609%2083.1414%206.75079%20101.417%206.29033C141.003%205.29295%20170.871%201.00904%20215.519%200.16637C260.167%20-0.676303%20302.175%201.86816%20357.671%203.62381C391.888%204.70629%20445.621%206.92237%20481.797%208.46267C503.179%209.37311%20520%2026.9803%20520%2048.3825V162.463C520%20183.887%20503.132%20201.506%20481.729%20202.42C464.125%20203.171%20443.559%20204.046%20427.153%20204.734C390.892%20206.254%20351.439%20210.924%20302.851%20209.838C254.262%20208.752%20194.728%20199.827%20140.3%20198.924C111.357%20198.444%2073.5199%20200.886%2044.434%20203.277C20.6945%20205.229%200%20186.638%200%20162.818V46.9408Z%22%20fill=%22black%22/%3E%3C/svg%3E");
+  --sheet-m2: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20520%20210%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.00314244%2043.6118C-0.255586%2022.6266%2015.7379%205.01238%2036.6767%203.59369C56.9689%202.2188%2081.8787%200.770062%20101.453%200.382633C161.626%20-0.808374%20195.23%206.34266%20255.419%206.36681C316.237%206.39121%20350.234%20-1.84626%20410.996%200.382633C433.335%201.2021%20462.111%203.83795%20484.421%206.15882C504.504%208.24808%20519.544%2025.2702%20519.544%2045.4623V162.297C519.544%20181.171%20506.352%20197.495%20487.741%20200.632C469.715%20203.67%20447.169%20206.873%20428.821%20207.588C358.458%20210.328%20319.079%20211.248%20248.535%20207.588C181.845%20204.127%20150.536%20199.815%2083.7249%20200.119C72.1879%20200.172%2057.2684%20200.574%2043.3383%20201.046C20.7162%20201.813%201.73313%20183.929%201.45408%20161.296L0.00314244%2043.6118Z%22%20fill=%22black%22/%3E%3C/svg%3E");
+  --sheet-dur: 0.35s;
+  --sheet-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sheet-dur-lift: 0.5s;
+  --sheet-ease-lift: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sheet-dur-exit: 0.5s;
+  --sheet-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --sheet-stagger: 36ms;
+}
+.hero-sheet {
+  position: absolute;
+  z-index: -10;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.8);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: opacity var(--sheet-dur-exit) var(--sheet-ease-exit), transform var(--sheet-dur-exit) var(--sheet-ease-exit);
+}
+.hero-sheet-1 { inset: -1.0625rem -1.5rem; background: #ffb59c; -webkit-mask-image: var(--sheet-m1); mask-image: var(--sheet-m1); }
+.hero-sheet-2 { inset: -0.5rem -0.75rem;   background: var(--coral); -webkit-mask-image: var(--sheet-m2); mask-image: var(--sheet-m2); }
+.group\/blob:hover .hero-sheet,
+.group\/blob:focus-within .hero-sheet {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity var(--sheet-dur) var(--sheet-ease), transform var(--sheet-dur-lift) var(--sheet-ease-lift);
+}
+.group\/blob:hover .hero-sheet-1,
+.group\/blob:focus-within .hero-sheet-1 { transition-delay: var(--sheet-stagger); }
+@media (max-width: 991px) {
+  .hero-sheet-1 { inset: -0.875rem -1.25rem; }
+  .hero-sheet-2 { inset: -0.4375rem -0.625rem; }
+}
+@media (max-width: 479px) {
+  .hero-sheet-1 { inset: -0.6rem -0.8rem; }
+  .hero-sheet-2 { inset: -0.3rem -0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sheet { transform: none !important; transition: opacity 0.2s linear !important; }
+}
+
+/* Same hover sheets, but following the portrait's blob outline instead of the squircle. */
+.hero-sheets-blob {
+  --sheet-m1: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201000%201000%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M490%200C720%200%20940%2060%20940%20200C940%20320%20900%20380%20920%20460C940%20560%201000%20620%201000%20740C1000%20900%20930%201000%20780%201000C600%201000%20300%201000%20130%20985C70%20975%2060%20900%2050%20800C40%20700%200%20600%200%20440C0%20300%2050%20220%2060%20140C80%2050%20250%200%20490%200Z%27/%3E%3C/svg%3E");
+  --sheet-m2: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201000%201000%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M490%200C720%200%20940%2060%20940%20200C940%20320%20900%20380%20920%20460C940%20560%201000%20620%201000%20740C1000%20900%20930%201000%20780%201000C600%201000%20300%201000%20130%20985C70%20975%2060%20900%2050%20800C40%20700%200%20600%200%20440C0%20300%2050%20220%2060%20140C80%2050%20250%200%20490%200Z%27/%3E%3C/svg%3E");
+}
+.hero-sheets-blob .hero-sheet-1 { inset: -1.5rem -1.25rem -1.25rem -1.5rem; }
+.hero-sheets-blob .hero-sheet-2 { inset: -0.75rem -0.6rem -0.6rem -0.75rem; }
+@media (max-width: 767px) {
+  .hero-sheets-blob .hero-sheet-1 { inset: -1rem -0.8rem -0.8rem -1rem; }
+  .hero-sheets-blob .hero-sheet-2 { inset: -0.5rem -0.4rem -0.4rem -0.5rem; }
 }

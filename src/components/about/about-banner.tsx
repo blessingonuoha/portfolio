@@ -33,7 +33,10 @@ export function AboutBanner() {
                     </div>
                 </div>
 
-                <div className='relative mb-[110px] max-[992px]:mb-10 max-[768px]:mb-6 max-[480px]:mb-[10px]'>
+                <div className='group/blob hero-sheets relative isolate mb-[110px] max-[992px]:mb-10 max-[768px]:mb-6 max-[480px]:mb-[10px]'>
+                    {/* Hover backdrop: two masked colour sheets (outer + inner) that pop in behind the photo — see .hero-sheet in globals.css */}
+                    <span aria-hidden className='hero-sheet hero-sheet-1' />
+                    <span aria-hidden className='hero-sheet hero-sheet-2' />
                     <RevealImage
                         src='/gallery/work-2.jpg'
                         alt='Blessing with teammates at a Jamit event'
@@ -41,7 +44,7 @@ export function AboutBanner() {
                         height={1080}
                         priority
                         sizes='(max-width: 1350px) 100vw, 1320px'
-                        className='rounded-[20px] max-[768px]:rounded-[12px]'
+                        className='rounded-[2.5rem] max-[992px]:rounded-[2rem] max-[768px]:rounded-[1.25rem]'
                     />
                     <PhotoArrow />
                 </div>

@@ -145,6 +145,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                                                     src={src}
                                                     alt={`${project.title} screen ${i + 2}`}
                                                     fill
+                                                    quality={90}
                                                     sizes='(max-width: 767px) 100vw, 535px'
                                                     className='zoom-img object-cover object-top'
                                                 />
