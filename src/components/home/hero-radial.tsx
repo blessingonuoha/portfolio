@@ -179,19 +179,19 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
                     moved.current = false;
                 }
             }}
-            className='group/radial relative min-h-[calc(var(--w)*2.2)] pt-[calc(var(--w)*1.6)] pb-10 max-md:pb-6 w-full cursor-none touch-pan-y overflow-hidden select-none [--w:clamp(190px,20cqw,460px)] [--h:calc(var(--w)*0.83)] [--r:calc(var(--w)*3.2)]'
+            className='group/radial relative min-h-[calc(var(--w)*2.2)] pt-[calc(var(--w)*1.6)] pb-[calc(var(--w)*3.2+2.5rem)] max-md:pb-[calc(var(--w)*3.2+1.5rem)] -mb-[calc(var(--w)*3.2)] w-full cursor-none touch-pan-y select-none overflow-hidden [--w:clamp(190px,20cqw,460px)] [--h:calc(var(--w)*0.83)] [--r:calc(var(--w)*3.2)]'
             role='group'
             aria-label='Selected projects — drag to spin'
         >
             {/* Ring fades out over its last ~1 card width so cards dissolve instead of being sliced by the stage edge. */}
-            <div className='absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_calc(100%-var(--w)*1.1),transparent)]'>
+            <div className='absolute inset-0'>
                 {/* Ring origin = circle centre, one radius below the top-most card. */}
                 <div className='absolute left-1/2 h-0 w-0' style={{ top: 'calc(var(--w) * 0.04 + var(--h) / 2 + var(--r))' }}>
                     <div ref={ring} className='absolute h-0 w-0 will-change-transform'>
                         {/* Decorative guide circle */}
                         <span
                             aria-hidden
-                            className='pointer-events-none absolute rounded-full border border-dashed border-[#17171726]'
+                            className='pointer-events-none absolute rounded-full border border-dashed border-white/15'
                             style={{ width: 'calc(var(--r) * 2)', height: 'calc(var(--r) * 2)', left: 'calc(var(--r) * -1)', top: 'calc(var(--r) * -1)' }}
                         />
                         {Array.from({ length: SLOTS }, (_, i) => {
@@ -248,10 +248,10 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
 
             {/* Cursor-following "Drag" indicator (mouse only): dark disc flanked by two dots, centred on the pointer */}
             <span ref={pill} aria-hidden className='pointer-events-none absolute top-0 left-0 z-10 max-md:hidden'>
-                <span className='flex scale-50 items-center gap-6 text-[16px] font-medium text-white opacity-0 transition-[opacity,transform,gap] duration-300 ease-out group-data-[hover=true]/radial:scale-100 group-data-[hover=true]/radial:opacity-100 group-data-[dragging=true]/radial:scale-90 group-data-[dragging=true]/radial:gap-9'>
-                    <span className='size-2.5 rounded-full bg-ink' />
-                    <span className='flex size-[92px] items-center justify-center rounded-full bg-ink'>Drag</span>
-                    <span className='size-2.5 rounded-full bg-ink' />
+                <span className='flex scale-50 items-center gap-6 text-[16px] font-medium opacity-0 transition-[opacity,transform,gap] duration-300 ease-out group-data-[hover=true]/radial:scale-100 group-data-[hover=true]/radial:opacity-100 group-data-[dragging=true]/radial:scale-90 group-data-[dragging=true]/radial:gap-9'>
+                    <span className='size-2.5 rounded-full bg-white' />
+                    <span className='flex size-[92px] items-center justify-center rounded-full bg-white text-ink'>Drag</span>
+                    <span className='size-2.5 rounded-full bg-white' />
                 </span>
             </span>
         </div>

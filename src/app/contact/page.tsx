@@ -3,6 +3,7 @@ import { PageBanner } from '@/components/site/page-banner';
 import { Cta } from '@/components/site/cta';
 import { ContactForm } from '@/components/contact/contact-form';
 import { ContactDetails } from '@/components/contact/contact-details';
+import { CreamPage } from '@/components/site/cream-page';
 
 export const metadata: Metadata = {
     title: 'Contact',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <>
+        <CreamPage>
             <PageBanner
                 title='Contact Me'
                 description='Have a project, a role or a question? Send a message or book a call and I will get back to you.'
@@ -25,6 +26,6 @@ export default function ContactPage() {
                 </div>
             </section>
             <Cta />
-        </>
+        </CreamPage>
     );
 }

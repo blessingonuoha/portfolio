@@ -58,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${satoshi.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-ink">
+      <body className="min-h-full flex flex-col bg-[#fbf1ea] text-ink">
         {/* Without JS the reveal overlays would never lift — show images plainly. */}
         <noscript>
           <style>{`.reveal-half-l,.reveal-half-r{display:none}.reveal-img{transform:none}`}</style>

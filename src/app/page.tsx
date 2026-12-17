@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Briefcase, ClipboardList, Code2, Layers, Rocket, ShieldCheck, TrendingUp } from 'lucide-react';
 import { Cta } from '@/components/site/cta';
-import { Counter } from '@/components/site/counter';
 import { RevealImage } from '@/components/site/reveal-image';
 import { SiteButton } from '@/components/site/site-button';
 import { Ticker } from '@/components/site/ticker';
 import { ImpactTicker } from '@/components/home/impact-ticker';
 import { HeroRadial, type HeroCard } from '@/components/home/hero-radial';
+import { ShaderBackground } from '@/components/home/shader-background';
+import { StatCard } from '@/components/home/stat-card';
+
 import { HeroWord } from '@/components/home/hero-word';
 import { PortfolioCard } from '@/components/home/portfolio-card';
 import { PortfolioStrip } from '@/components/home/portfolio-strip';
@@ -16,6 +18,9 @@ import { ServicesList } from '@/components/home/services-list';
 import { ProcessStack } from '@/components/home/process-stack';
 import { SkillsRoadmap } from '@/components/roadmap/skills-roadmap';
 import { PROCESS_STEPS, PROJECTS, SITE, projectSlug, STATS, TOOLS_TICKER } from '@/lib/content';
+
+// Silk in the brand's coral: shadow → peach highlight → coral mid → deep ember. Order matters (see SILK_BLACK).
+const HERO_SILK = ['#141414', '#ffb59c', '#ff7a52', '#3b1a10'];
 
 export const metadata: Metadata = {
     title: `${SITE.name} — ${SITE.role}`,
@@ -34,102 +39,91 @@ export default function HomePage() {
         .map((p) => ({ title: p.title, category: p.category, href: `/projects/${projectSlug(p)}`, src: p.images![0] }));
 
     return (
-        <>
-            {/* 1 · Banner */}
-            <section className='overflow-x-clip pt-[150px] max-lg:pt-[120px] max-md:pt-[100px]'>
-                <div className='container-r'>
-                    <div className='mx-auto flex w-full max-w-[860px] flex-col items-center text-center'>
-                        <h1 className='banner-title hero-rise !mb-5 max-md:!mb-[10px]' style={{ '--d': '100ms' } as React.CSSProperties}>
-                            <span className='sr-only'>Building fast, accessible, secure and scalable products for the web.</span>
-                            <span aria-hidden>
-                                Building <HeroWord words={HERO_WORDS} /> products for the web.
-                            </span>
-                        </h1>
-                        <p
-                            className='hero-rise mb-9 w-full max-w-[560px] text-[18px] leading-[150%] font-medium text-gray max-md:mb-7 max-[480px]:max-w-[315px]'
-                            style={{ '--d': '220ms' } as React.CSSProperties}
-                        >
-                            I’m {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from wallet-connected apps to fintech
-                            dashboards.
-                        </p>
-                        <div className='hero-rise flex items-center justify-center gap-6 max-md:gap-4' style={{ '--d': '340ms' } as React.CSSProperties}>
-                            <SiteButton href='/contact' arrow>
-                                Hire Me
-                            </SiteButton>
-                            <Link href='/projects' className='group/play flex items-center gap-[10px] max-md:gap-2'>
-                                <span className='flex size-11 items-center justify-center rounded-full border border-ink transition-colors duration-300 group-hover/play:bg-ink group-hover/play:text-white max-md:size-10 max-[480px]:size-9'>
-                                    <ArrowUpRight className='size-[14px] max-[480px]:size-3' aria-hidden />
-                                </span>
-                                <span>See My Work</span>
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-                <HeroRadial cards={heroCards}>
-                    <SectionTitle
-                        className='!mb-0 [&_h2]:!block [&_h2]:!leading-[130%] [&_h2]:text-balance [&_h2]:![font-size:clamp(22px,calc(var(--w)*0.14),48px)]'
-                        subtitle='Who I Am'
-                        title='Engineer for products that need to be fast, safe and clear.'
-                        description='I’m a product engineer working remotely. I’ve shipped products across fintech, proptech, SaaS, edtech and Web3 audio — and I care about performance, accessibility and clean handoffs.'
-                    />
-                </HeroRadial>
-            </section>
+        <div className='flex flex-1 flex-col bg-white'>
+            {/* One dark panel — hero + about — sharing a single Silk shader (21st.dev). The ink scrim keeps white copy readable over the lighter silk highlights. */}
+            <div className='relative isolate overflow-hidden bg-ink text-white'>
+                <ShaderBackground className='absolute inset-0 -z-20' palette={HERO_SILK} />
+                <span aria-hidden className='pointer-events-none absolute inset-0 -z-10 bg-ink/45' />
+                {/* Fade into the solid-ink Services section below */}
+                <span aria-hidden className='pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink to-transparent' />
 
-            {/* 3 · About */}
-            <section className='section relative pt-8' id='about'>
-                <div className='container-r relative'>
-                    <div className='flex items-center justify-between gap-[10px] max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
-                        {/* Wrapper sits outside the masked portrait so the hover sheets aren't clipped by it */}
-                        <div className='group/blob hero-sheets hero-sheets-blob relative isolate w-full max-w-[584px] max-lg:mx-auto'>
-                            <span aria-hidden className='hero-sheet hero-sheet-1' />
-                            <span aria-hidden className='hero-sheet hero-sheet-2' />
-                            <div className='blob-portrait relative aspect-[584/780] w-full'>
-                            <RevealImage
-                                src='/gallery/my-linkedin-profile.jpg'
-                                alt={`Portrait of ${SITE.name}`}
-                                width={1024}
-                                height={1280}
-                                sizes='(max-width: 991px) 100vw, 584px'
-                                className='h-full [&_img]:!h-full [&_img]:object-cover [&_img]:object-top'
-                            />
-                            </div>
-                        </div>
-                        <div className='flex w-full max-w-[630px] flex-col gap-[50px] max-lg:max-w-full max-md:gap-10 max-[480px]:gap-[30px]'>
-                            <div className='grid grid-cols-2 gap-[30px] max-lg:gap-4 max-md:gap-[10px] max-[480px]:gap-[6px]'>
-                                {STATS.map((s, i) => {
-                                    const Icon = STAT_ICONS[i] ?? Briefcase;
-                                    return (
-                                        <div
-                                            key={s.label}
-                                            className='flex items-start gap-5 rounded-[14px] bg-soft p-5 max-lg:gap-4 max-md:flex-col max-md:rounded-[10px] max-md:p-4 max-[480px]:p-[10px]'
-                                        >
-                                            <span className='flex size-[50px] flex-none items-center justify-center rounded-full bg-white max-md:size-10'>
-                                                <Icon className='size-5' aria-hidden />
-                                            </span>
-                                            <div className='w-full max-w-[192px] max-md:max-w-full'>
-                                                <div className='mb-[10px] border-b border-dashed border-[#1717171a] pb-[15px] max-md:pb-[10px]'>
-                                                    <Counter
-                                                        value={s.value}
-                                                        className='relative z-[1] text-[40px] leading-none font-bold tracking-[-0.8px] max-lg:text-[36px] max-lg:tracking-[-0.2px] max-[480px]:text-[28px]'
-                                                    />
-                                                </div>
-                                                <p className='max-w-[160px] text-[16px] text-gray max-[480px]:max-w-[140px] max-[480px]:text-[14px] max-[480px]:leading-[140%]'>
-                                                    {s.label}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                            <div className='flex items-center gap-6'>
-                                <SiteButton href='/about' arrow>
-                                    More About Me
+                {/* 1 · Banner */}
+                <section className='relative pt-[150px] max-lg:pt-[120px] max-md:pt-[100px]'>
+                    <div className='container-r'>
+                        <div className='mx-auto flex w-full max-w-[860px] flex-col items-center text-center'>
+                            <h1 className='banner-title hero-rise !mb-5 max-md:!mb-[10px]' style={{ '--d': '100ms' } as React.CSSProperties}>
+                                <span className='sr-only'>Building fast, accessible, secure and scalable products for the web.</span>
+                                <span aria-hidden>
+                                    Building <HeroWord words={HERO_WORDS} /> products for the web.
+                                </span>
+                            </h1>
+                            <p
+                                className='hero-rise mb-9 w-full max-w-[560px] text-[18px] leading-[150%] font-medium text-white/90 max-md:mb-7 max-[480px]:max-w-[315px]'
+                                style={{ '--d': '220ms' } as React.CSSProperties}
+                            >
+                                I am {SITE.name}. I design systems and ship interfaces in React, Next.js and TypeScript — from wallet-connected apps to fintech
+                                dashboards.
+                            </p>
+                            <div className='hero-rise flex items-center justify-center gap-6 max-md:gap-4' style={{ '--d': '340ms' } as React.CSSProperties}>
+                                <SiteButton href='/contact' variant='white' arrow>
+                                    Hire Me
                                 </SiteButton>
+                                <Link href='/projects' className='group/play flex items-center gap-[10px] max-md:gap-2'>
+                                    <span className='flex size-11 items-center justify-center rounded-full border border-white/70 transition-colors duration-300 group-hover/play:bg-white group-hover/play:text-ink max-md:size-10 max-[480px]:size-9'>
+                                        <ArrowUpRight className='size-[14px] max-[480px]:size-3' aria-hidden />
+                                    </span>
+                                    <span>See My Work</span>
+                                </Link>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                    <HeroRadial cards={heroCards}>
+                        <SectionTitle
+ white
+ className='!mb-0 [&_h2]:!block [&_h2]:!leading-[130%] [&_h2]:text-balance [&_h2]:![font-size:clamp(22px,calc(var(--w)*0.14),48px)]'
+                            subtitle='Who I Am'
+                            title='Engineer for products that need to be fast, safe and clear.'
+                            description='I am a product engineer working remotely. I have shipped products across fintech, proptech, SaaS, edtech and Web3 audio — and I care about performance, accessibility and clean handoffs.'
+                        />
+                    </HeroRadial>
+                </section>
+
+                {/* 3 · About */}
+                <section className='section relative pt-8' id='about'>
+                    <div className='container-r relative'>
+                        <div className='flex items-center justify-between gap-14 lg:px-6 max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
+                            {/* Wrapper sits outside the masked portrait so the hover sheets aren't clipped by it */}
+                            <div className='group/blob hero-sheets hero-sheets-blob hero-sheets-static relative isolate w-full min-w-0 max-w-[584px] lg:flex-1 lg:basis-0 max-lg:mx-auto'>
+                                <span aria-hidden className='hero-sheet hero-sheet-1' />
+                                <span aria-hidden className='hero-sheet hero-sheet-2' />
+                                <div className='blob-portrait relative aspect-[584/780] w-full'>
+                                    <RevealImage
+                                        src='/gallery/my-linkedin-profile.jpg'
+                                        alt={`Portrait of ${SITE.name}`}
+                                        width={1024}
+                                        height={1280}
+                                        sizes='(max-width: 991px) 100vw, 584px'
+                                        className='h-full [&_img]:!h-full [&_img]:object-cover [&_img]:object-top'
+                                    />
+                                </div>
+                            </div>
+                            <div className='flex w-full min-w-0 max-w-[630px] flex-col gap-[50px] lg:flex-1 lg:basis-0 max-lg:max-w-full max-md:gap-10 max-[480px]:gap-[30px]'>
+                                <div className='grid grid-cols-2 gap-[30px] max-lg:gap-4 max-md:gap-[10px] max-[480px]:gap-[6px]'>
+                                    {STATS.map((s, i) => {
+                                        const Icon = STAT_ICONS[i] ?? Briefcase;
+                                        return <StatCard key={s.label} value={s.value} label={s.label} icon={<Icon className='size-5' aria-hidden />} />;
+                                    })}
+                                </div>
+                                <div className='flex items-center gap-6'>
+                                    <SiteButton href='/about' variant='white' arrow>
+                                        More About Me
+                                    </SiteButton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
 
             {/* 4 · Services */}
             <section className='section bg-ink'>
@@ -235,6 +229,6 @@ export default function HomePage() {
 
             {/* 9 · CTA */}
             <Cta />
-        </>
+        </div>
     );
 }

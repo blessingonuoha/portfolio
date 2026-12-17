@@ -5,6 +5,7 @@ import { ProjectBanner } from '@/components/projects/project-banner';
 import { Cta } from '@/components/site/cta';
 import { SiteButton } from '@/components/site/site-button';
 import { PROJECTS, SITE } from '@/lib/content';
+import { CreamPage } from '@/components/site/cream-page';
 
 export const metadata: Metadata = {
     title: 'Projects',
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
     return (
-        <>
+        <CreamPage>
             <ProjectBanner
                 title='My Projects'
                 description='Real products I have designed, built and shipped across web and web3 — fintech, audio, recruitment and more.'
@@ -54,6 +55,6 @@ export default function ProjectsPage() {
                 </PortfolioRail>
             </section>
             <Cta />
-        </>
+        </CreamPage>
     );
 }

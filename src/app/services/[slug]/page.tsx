@@ -4,6 +4,7 @@ import { PageBanner } from '@/components/site/page-banner';
 import { Cta } from '@/components/site/cta';
 import { ServiceDetail } from '@/components/services/service-detail';
 import { SERVICES, getService } from '@/lib/content';
+import { CreamPage } from '@/components/site/cream-page';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,10 +25,10 @@ export default async function ServicePage({ params }: Props) {
     if (!service) notFound();
 
     return (
-        <>
+        <CreamPage>
             <PageBanner title={service.name} description={service.short} />
             <ServiceDetail service={service} />
             <Cta />
-        </>
+        </CreamPage>
     );
 }

@@ -8,6 +8,7 @@ import { ToolsGrid } from '@/components/services/tools-grid';
 import { Benefits } from '@/components/services/benefits';
 import { FaqSection } from '@/components/services/faq-section';
 import { SectionHeader } from '@/components/site/section-header';
+import { CreamPage } from '@/components/site/cream-page';
 
 export const metadata: Metadata = {
     title: 'Services',
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
     return (
-        <>
+        <CreamPage>
             <ServicesBanner />
             <section className='section bg-ink max-[992px]:py-[100px] max-[768px]:py-20 max-[480px]:py-[60px]'>
                 <div className='container-r'>
@@ -46,6 +47,6 @@ export default function ServicesPage() {
                 <ImpactTicker />
             </section>
             <Cta />
-        </>
+        </CreamPage>
     );
 }

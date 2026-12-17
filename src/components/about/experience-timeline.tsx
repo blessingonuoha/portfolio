@@ -19,7 +19,7 @@ export function ExperienceTimeline() {
                 <SectionHeader
                     className='justify-center text-center [&_p]:mx-auto'
                     subtitle='Experience'
-                    title={<span id='experience-title'>Where I’ve shipped</span>}
+                    title={<span id='experience-title'>Where I have shipped</span>}
                     description='Recent roles and the outcomes they delivered.'
                 />
                 <ol className='mx-auto flex max-w-[900px] flex-col'>

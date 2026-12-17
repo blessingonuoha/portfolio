@@ -84,7 +84,6 @@ export function Navbar() {
                 'pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] sm:px-4 sm:pt-4',
                 hidden && !open && '-translate-y-[150%]',
             )}
-            style={{ viewTransitionName: 'site-nav' }}
         >
             <a
                 href='#main'
@@ -93,7 +92,7 @@ export function Navbar() {
                 Skip to content
             </a>
 
-            <div className='pointer-events-auto relative w-full max-w-[880px]'>
+            <div className='pointer-events-auto relative w-full max-w-[1120px]'>
                 <div
                     className={cn(
                         'relative flex items-center justify-between gap-2 rounded-full border border-white/10 bg-ink/80 p-2 pl-5 text-white backdrop-blur-xl transition-[background-color,box-shadow] duration-300',
@@ -101,8 +100,6 @@ export function Navbar() {
                         scrolled && 'bg-ink/90 shadow-[0_18px_50px_-14px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)]',
                     )}
                 >
-                    {/* Coral glow line along the top edge */}
-                    <span aria-hidden className='pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-coral/80 to-transparent' />
 
                     <Link href='/' className='text-[20px] leading-none font-bold tracking-[-0.4px]' aria-label={`${SITE.name} — home`}>
                         {SITE.name.split(' ')[0]}

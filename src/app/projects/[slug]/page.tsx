@@ -10,6 +10,7 @@ import { RevealImage } from '@/components/site/reveal-image';
 import { SiteButton } from '@/components/site/site-button';
 import { PROJECTS, getProject, projectSlug } from '@/lib/content';
 import { cn } from '@/lib/utils';
+import { CreamPage } from '@/components/site/cream-page';
 
 type Params = { slug: string };
 
@@ -47,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     ];
 
     return (
-        <>
+        <CreamPage>
             <ProjectBanner
                 title={project.title}
                 description={project.description}
@@ -184,6 +185,6 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </section>
 
             <Cta />
-        </>
+        </CreamPage>
     );
 }

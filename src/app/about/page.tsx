@@ -7,6 +7,7 @@ import { PartnersTicker } from '@/components/home/partners-ticker';
 import { ServicesList } from '@/components/home/services-list';
 import { Cta } from '@/components/site/cta';
 import { SectionHeader } from '@/components/site/section-header';
+import { CreamPage } from '@/components/site/cream-page';
 
 export const metadata: Metadata = {
     title: 'About',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     return (
-        <>
+        <CreamPage>
             <AboutBanner />
             <WhyChooseMe />
             <section
@@ -27,7 +28,7 @@ export default function AboutPage() {
                     <div className='flex items-center gap-4'>
                         <span className='h-px w-full bg-[#17171733]' />
                         <span className='flex-none rounded-[100px] bg-soft px-5 py-[5px] text-[14px] font-medium max-[480px]:px-4'>
-                            Products I’ve built
+                            Products I have built
                         </span>
                         <span className='h-px w-full bg-[#17171733]' />
                     </div>
@@ -49,6 +50,6 @@ export default function AboutPage() {
             <ExperienceTimeline />
             <Mentorship />
             <Cta />
-        </>
+        </CreamPage>
     );
 }
