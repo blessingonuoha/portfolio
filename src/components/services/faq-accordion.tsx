@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { StaggerList } from '@/components/site/stagger-list';
 import { FAQS } from './faq-data';
 
 /**
@@ -15,7 +16,7 @@ export function FaqAccordion() {
     const uid = useId();
 
     return (
-        <div className='flex w-full max-w-[826px] flex-col gap-[18px] max-[768px]:gap-4'>
+        <StaggerList as='div' className='flex w-full max-w-[826px] flex-col gap-[18px] max-[768px]:gap-4'>
             {FAQS.map((item, i) => {
                 const isOpen = open === i;
                 const btnId = `${uid}-q-${i}`;
@@ -23,7 +24,7 @@ export function FaqAccordion() {
                 return (
                     <div
                         key={item.question}
-                        className='rounded-[14px] border-b border-black/10 bg-soft px-7 py-6 max-[768px]:rounded-xl max-[768px]:p-5 max-[480px]:rounded-[10px] max-[480px]:px-3 max-[480px]:py-[15px]'
+                        className='stagger-item rounded-[14px] border-b border-black/10 bg-soft px-7 py-6 max-[768px]:rounded-xl max-[768px]:p-5 max-[480px]:rounded-[10px] max-[480px]:px-3 max-[480px]:py-[15px]'
                     >
                         <h3>
                             <button
@@ -67,6 +68,6 @@ export function FaqAccordion() {
                     </div>
                 );
             })}
-        </div>
+        </StaggerList>
     );
 }

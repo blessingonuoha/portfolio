@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Briefcase, ClipboardList, Code2, Layers, Rocket, ShieldCheck, TrendingUp } from 'lucide-react';
 import { Cta } from '@/components/site/cta';
-import { RevealImage } from '@/components/site/reveal-image';
+import { ElasticEdge } from '@/components/site/elastic-edge';
+import Image from 'next/image';
+import { RevealFrame } from '@/components/site/reveal-frame';
 import { SiteButton } from '@/components/site/site-button';
 import { Ticker } from '@/components/site/ticker';
 import { ImpactTicker } from '@/components/home/impact-ticker';
@@ -93,20 +95,21 @@ export default function HomePage() {
                     <div className='container-r relative'>
                         <div className='flex items-center justify-between gap-14 lg:px-6 max-lg:flex-col max-lg:gap-10 max-md:gap-[30px]'>
                             {/* Wrapper sits outside the masked portrait so the hover sheets aren't clipped by it */}
-                            <div className='group/blob hero-sheets hero-sheets-blob hero-sheets-static relative isolate w-full min-w-0 max-w-[584px] lg:flex-1 lg:basis-0 max-lg:mx-auto'>
+                            <RevealFrame variant='wipe' className='group/blob hero-sheets hero-sheets-blob hero-sheets-static relative isolate w-full min-w-0 max-w-[584px] lg:flex-1 lg:basis-0 max-lg:mx-auto'>
                                 <span aria-hidden className='hero-sheet hero-sheet-1' />
                                 <span aria-hidden className='hero-sheet hero-sheet-2' />
                                 <div className='blob-portrait relative aspect-[584/780] w-full'>
-                                    <RevealImage
+                                    <Image
                                         src='/gallery/my-linkedin-profile.jpg'
                                         alt={`Portrait of ${SITE.name}`}
                                         width={1024}
                                         height={1280}
                                         sizes='(max-width: 991px) 100vw, 584px'
-                                        className='h-full [&_img]:!h-full [&_img]:object-cover [&_img]:object-top'
+                                        quality={90}
+                                        className='h-full w-full object-cover object-top'
                                     />
                                 </div>
-                            </div>
+                            </RevealFrame>
                             <div className='flex w-full min-w-0 max-w-[630px] flex-col gap-[50px] lg:flex-1 lg:basis-0 max-lg:max-w-full max-md:gap-10 max-[480px]:gap-[30px]'>
                                 <div className='grid grid-cols-2 gap-[30px] max-lg:gap-4 max-md:gap-[10px] max-[480px]:gap-[6px]'>
                                     {STATS.map((s, i) => {
@@ -142,7 +145,9 @@ export default function HomePage() {
             <SkillsRoadmap />
 
             {/* 5 · Portfolio — sticky section, strip scrolls horizontally (>991px) */}
-            <section className='section'>
+            <section className='section relative'>
+                {/* White pulled up into the cream roadmap above, elastically */}
+                <ElasticEdge color='#ffffff' behindColor='#fbf1ea' />
                 <PortfolioStrip header={<SectionTitle subtitle='Portfolio' title='Explore my real work' className='!mb-8 max-lg:!mb-10' />}>
                     {featured.map((p, i) => (
                         <PortfolioCard

@@ -31,10 +31,10 @@ function Col({ title, links }: { title: string; links: { label: string; href: st
     );
 }
 
-/** Template footer: dark block, big pitch, site map / support / contact columns. */
+/** Footer: dark block (pitch, site map / support / contact) that sticks to the bottom so the page lifts off it. */
 export function Footer() {
     return (
-        <footer className='section footer relative overflow-hidden bg-ink !pt-0 !pb-12 max-sm:!pb-6'>
+        <footer className='section footer sticky bottom-0 z-0 overflow-hidden bg-ink !pt-0 !pb-12 max-sm:!pb-8'>
             <FooterPixels />
             <div className='container-r relative'>
                 <div className='border-b border-white/10 py-[70px] max-md:py-10'>

@@ -88,7 +88,7 @@ export function PhoneInput({ id, name, value, onChange, placeholder = 'Optional'
     return (
         <div
             className={cn(
-                'flex h-[52px] rounded-xl border border-ink/20 bg-white transition-colors focus-within:border-coral max-[992px]:h-12 max-[480px]:h-[46px] max-[480px]:rounded-[10px]',
+                'flex h-12 rounded-xl border border-ink/20 bg-[#fbf1ea] transition-colors focus-within:border-coral max-[992px]:h-12 max-[480px]:h-[46px] max-[480px]:rounded-[10px]',
                 aria['aria-invalid'] && 'border-red-600',
                 className,
             )}

@@ -1,4 +1,5 @@
 import { SectionHeader } from '@/components/site/section-header';
+import { StaggerList } from '@/components/site/stagger-list';
 import { CENTERED_HEADER } from './centered-header';
 import { SKILL_GROUPS } from '@/lib/content';
 
@@ -13,20 +14,20 @@ export function ToolsGrid() {
                     title='Tools I Use'
                     description='The languages, libraries and services I reach for most, grouped by what they are used for.'
                 />
-                <ul className='grid grid-cols-3 gap-5 max-[992px]:grid-cols-2 max-[768px]:gap-2 max-[480px]:grid-cols-1'>
+                <StaggerList className='grid grid-cols-3 gap-5 max-[992px]:grid-cols-2 max-[768px]:gap-2 max-[480px]:grid-cols-1'>
                     {SKILL_GROUPS.map((group) => (
                         <li
                             key={group.title}
-                            className='group rounded-[20px] border border-black/10 bg-soft p-7 transition-colors duration-500 hover:bg-ink max-[768px]:rounded-xl max-[768px]:p-5'
+                            className='stagger-item group rounded-[18px] border border-white/10 bg-[#1c1c1c] p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-coral/60 hover:bg-[#222] max-[768px]:rounded-xl max-[768px]:p-4'
                         >
-                            <h3 className='mb-4 text-[24px] leading-[150%] font-bold tracking-[-0.48px] transition-colors duration-500 group-hover:text-white'>
+                            <h3 className='mb-4 text-[22px] leading-[140%] font-bold tracking-[-0.4px] text-white transition-colors duration-300 group-hover:text-coral'>
                                 {group.title}
                             </h3>
                             <ul className='flex flex-wrap gap-2'>
                                 {group.items.map((item) => (
                                     <li
                                         key={item}
-                                        className='rounded-full border border-black/10 bg-white px-3 py-1 text-[15px] text-gray'
+                                        className='rounded-full border border-white/15 px-3 py-1 text-[14px] text-white/70'
                                     >
                                         {item}
                                     </li>
@@ -34,7 +35,7 @@ export function ToolsGrid() {
                             </ul>
                         </li>
                     ))}
-                </ul>
+                </StaggerList>
             </div>
         </section>
     );

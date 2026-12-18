@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Template a-31 "Image Reveal": two white halves cover the image, then slide
+ * Template a-31 "Image Reveal": two page-coloured (cream) halves cover the image, then slide
  * off in opposite directions (outQuart, 1s, after 500ms) as the image settles
  * from 1.1× to 1×. Runs once when ~15% of the block is in view.
  */

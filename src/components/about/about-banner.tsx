@@ -1,7 +1,8 @@
 import { Briefcase, Rocket, ShieldCheck, TrendingUp, type LucideIcon } from 'lucide-react';
 import { PhotoArrow } from '@/components/about/photo-arrow';
 import { Counter } from '@/components/site/counter';
-import { RevealImage } from '@/components/site/reveal-image';
+import Image from 'next/image';
+import { RevealFrame } from '@/components/site/reveal-frame';
 import { SiteButton } from '@/components/site/site-button';
 import { STATS } from '@/lib/content';
 
@@ -33,21 +34,22 @@ export function AboutBanner() {
                     </div>
                 </div>
 
-                <div className='group/blob hero-sheets relative isolate mb-[110px] max-[992px]:mb-10 max-[768px]:mb-6 max-[480px]:mb-[10px]'>
+                <RevealFrame className='group/blob hero-sheets relative isolate mb-[110px] max-[992px]:mb-10 max-[768px]:mb-6 max-[480px]:mb-[10px]'>
                     {/* Hover backdrop: two masked colour sheets (outer + inner) that pop in behind the photo — see .hero-sheet in globals.css */}
                     <span aria-hidden className='hero-sheet hero-sheet-1' />
                     <span aria-hidden className='hero-sheet hero-sheet-2' />
-                    <RevealImage
+                    <Image
                         src='/gallery/work-2.jpg'
                         alt='Blessing with teammates at a Jamit event'
                         width={1920}
                         height={1080}
                         priority
+                        quality={90}
                         sizes='(max-width: 1350px) 100vw, 1320px'
-                        className='rounded-[2.5rem] max-[992px]:rounded-[2rem] max-[768px]:rounded-[1.25rem]'
+                        className='h-auto w-full rounded-[2.5rem] max-[992px]:rounded-[2rem] max-[768px]:rounded-[1.25rem]'
                     />
                     <PhotoArrow />
-                </div>
+                </RevealFrame>
 
                 <ul className='grid list-none grid-cols-4 gap-[30px] max-[992px]:grid-cols-2 max-[992px]:gap-4 max-[480px]:gap-[10px]'>
                     {STATS.map((s, i) => {

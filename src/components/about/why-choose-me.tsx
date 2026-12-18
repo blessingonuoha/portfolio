@@ -1,4 +1,5 @@
-import { RevealImage } from '@/components/site/reveal-image';
+import Image from 'next/image';
+import { RevealFrame } from '@/components/site/reveal-frame';
 import { SiteButton } from '@/components/site/site-button';
 
 const POINTS = [
@@ -20,21 +21,24 @@ const POINTS = [
     },
 ];
 
-/** Template "why-chooses-us": typography column + RevealImage, title first on tablet. */
+/** Template "why-chooses-us": typography column + RevealFrame photo, title first on tablet. */
 export function WhyChooseMe() {
     return (
         <section className='section pt-0'>
             <div className='container-r'>
                 <div className='flex justify-between gap-[30px] max-[992px]:flex-col'>
                     <div className='w-full max-w-[600px] max-[992px]:max-w-full'>
-                        <RevealImage
-                            src='/gallery/my-linkedin-profile.jpg'
-                            alt='Portrait of Blessing Onuoha'
-                            width={1024}
-                            height={1280}
-                            sizes='(max-width: 991px) 100vw, 600px'
-                            className='rounded-[20px] max-[768px]:rounded-[12px]'
-                        />
+                        <RevealFrame>
+                            <Image
+                                src='/gallery/my-linkedin-profile.jpg'
+                                alt='Portrait of Blessing Onuoha'
+                                width={1024}
+                                height={1280}
+                                quality={90}
+                                sizes='(max-width: 991px) 100vw, 600px'
+                                className='h-auto w-full rounded-[20px] max-[768px]:rounded-[12px]'
+                            />
+                        </RevealFrame>
                     </div>
                     <div className='w-full max-w-[630px] max-[992px]:order-first max-[992px]:max-w-full'>
                         <div className='mb-[60px] max-[992px]:mb-[50px] max-[992px]:text-center max-[768px]:mb-10'>

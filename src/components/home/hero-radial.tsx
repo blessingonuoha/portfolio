@@ -19,6 +19,10 @@ const IDLE_SPEED = -3.2;
 const INTRO_SPEED = 80;
 const INTRO_TAU = 0.9;
 const INTRO_DELAY = 0.45; // wait for the wrapper's fade/rise-in (see --d) so the fast part isn't spent invisible
+/** Cards leave the arc gracefully: fully visible within FADE_START° of the top, gone by FADE_END°. On normal screens that is already beyond the
+ *  viewport edge; on very wide ones it keeps the lower arc from ever being seen ending (or being sliced by the section below). */
+const FADE_START = 50;
+const FADE_END = 64;
 const REST_ROT = -6; // final resting offset: a card sits just left of centre, slightly tilted
 
 /**
@@ -55,8 +59,15 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
         let lastT = 0;
         let pointerId = -1;
 
+        const cardEls = Array.from(ringEl.querySelectorAll<HTMLElement>('[data-card]'));
         const paint = () => {
             ringEl.style.transform = `rotate(${rot.toFixed(3)}deg)`;
+            cardEls.forEach((el, i) => {
+                const a = Math.abs((((i * STEP + rot + 180) % 360) + 360) % 360 - 180);
+                const o = Math.min(1, Math.max(0, (FADE_END - a) / (FADE_END - FADE_START)));
+                el.style.opacity = o >= 1 ? '' : o.toFixed(3);
+                el.style.visibility = o <= 0 ? 'hidden' : '';
+            });
         };
 
         const tick = (now: number) => {
@@ -183,17 +194,17 @@ export function HeroRadial({ cards, children }: { cards: HeroCard[]; children?: 
             role='group'
             aria-label='Selected projects — drag to spin'
         >
-            {/* Ring fades out over its last ~1 card width so cards dissolve instead of being sliced by the stage edge. */}
+            {/* Cards fade out by angle (see FADE_START/FADE_END) so the lower arc is never seen ending. */}
             <div className='absolute inset-0'>
                 {/* Ring origin = circle centre, one radius below the top-most card. */}
                 <div className='absolute left-1/2 h-0 w-0' style={{ top: 'calc(var(--w) * 0.04 + var(--h) / 2 + var(--r))' }}>
+                    {/* Decorative guide circle: static (symmetric, so it needn't turn) and masked to the same top arc the cards fade within */}
+                    <span
+                        aria-hidden
+                        className='pointer-events-none absolute rounded-full border border-dashed border-white/15 [mask-image:conic-gradient(from_-64deg_at_50%_50%,transparent,#000_14deg,#000_114deg,transparent_128deg,transparent)]'
+                        style={{ width: 'calc(var(--r) * 2)', height: 'calc(var(--r) * 2)', left: 'calc(var(--r) * -1)', top: 'calc(var(--r) * -1)' }}
+                    />
                     <div ref={ring} className='absolute h-0 w-0 will-change-transform'>
-                        {/* Decorative guide circle */}
-                        <span
-                            aria-hidden
-                            className='pointer-events-none absolute rounded-full border border-dashed border-white/15'
-                            style={{ width: 'calc(var(--r) * 2)', height: 'calc(var(--r) * 2)', left: 'calc(var(--r) * -1)', top: 'calc(var(--r) * -1)' }}
-                        />
                         {Array.from({ length: SLOTS }, (_, i) => {
                             const card = cards[i % cards.length];
                             const duplicate = i >= cards.length;

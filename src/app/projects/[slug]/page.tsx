@@ -29,6 +29,22 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     };
 }
 
+/** Grid placement for screen `i` of `n` in the 12-column collage (md and up). Full class strings so Tailwind can see them. */
+function collageTile(i: number, n: number): string {
+    const group = Math.floor(i / 3);
+    const pos = i % 3;
+    const inFull = group * 3 + 3 <= n;
+    if (inFull) {
+        const bigLeft = group % 2 === 0;
+        if (pos === 0) return bigLeft ? 'md:col-start-1 md:col-span-7 md:row-span-2' : 'md:col-start-1 md:col-span-5';
+        if (pos === 1) return bigLeft ? 'md:col-start-8 md:col-span-5' : 'md:col-start-1 md:col-span-5';
+        return bigLeft ? 'md:col-start-8 md:col-span-5' : 'md:col-start-6 md:col-span-7 md:row-span-2';
+    }
+    const left = n - group * 3;
+    if (left === 1) return 'md:col-start-1 md:col-span-12 md:row-span-2';
+    return pos === 0 ? 'md:col-start-1 md:col-span-7 md:row-span-2' : 'md:col-start-8 md:col-span-5 md:row-span-2';
+}
+
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
     const { slug } = await params;
     const project = getProject(slug);
@@ -133,13 +149,15 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                                     <h3 className='mt-[50px] mb-4 text-[33px] leading-[150%] font-bold tracking-[-0.66px] text-ink max-[992px]:mt-5 max-[768px]:mt-4 max-[768px]:text-[26px] max-[480px]:mb-[10px] max-[480px]:text-[22px]'>
                                         Screens
                                     </h3>
-                                    <ul className='grid grid-cols-2 gap-6 max-[768px]:grid-cols-1 max-[768px]:gap-4'>
+                                    {/* Collage: 12-column bento. Screens come in groups of three (one tall tile beside two stacked), flipping
+                                        side each group; a lone leftover goes full-width, a pair leftover splits 7/5. Single column on mobile. */}
+                                    <ul className='grid grid-cols-1 gap-4 md:auto-rows-[clamp(150px,16vw,250px)] md:grid-flow-dense md:grid-cols-12 md:gap-5'>
                                         {screens.map((src, i) => (
                                             <li
                                                 key={src}
                                                 className={cn(
-                                                    'zoom-on-hover relative aspect-[16/10] overflow-hidden rounded-[20px] bg-soft max-[992px]:rounded-[10px]',
-                                                    screens.length % 2 === 1 && i === 0 && 'col-span-2 max-[768px]:col-span-1',
+                                                    'zoom-on-hover relative aspect-[16/10] overflow-hidden rounded-[20px] bg-soft shadow-[0_18px_40px_-24px_rgba(20,20,20,0.45)] ring-1 ring-black/5 md:aspect-auto max-[992px]:rounded-[14px]',
+                                                    collageTile(i, screens.length),
                                                 )}
                                             >
                                                 <Image
@@ -147,7 +165,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                                                     alt={`${project.title} screen ${i + 2}`}
                                                     fill
                                                     quality={90}
-                                                    sizes='(max-width: 767px) 100vw, 535px'
+                                                    sizes='(max-width: 767px) 100vw, 800px'
                                                     className='zoom-img object-cover object-top'
                                                 />
                                             </li>

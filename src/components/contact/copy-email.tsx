@@ -20,7 +20,7 @@ export function CopyEmail({ email }: { email: string }) {
             type='button'
             onClick={onCopy}
             aria-label={`Copy email ${email}`}
-            className='inline-flex items-center gap-2 rounded-[5px] border border-ink/20 bg-white px-3 py-[6px] text-[14px] text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+            className='inline-flex items-center gap-2 rounded-[5px] border border-white/20 px-3 py-[6px] text-[14px] text-white/80 transition-colors hover:border-coral hover:text-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral'
         >
             {copied ? <Check className='size-4' aria-hidden /> : <Copy className='size-4' aria-hidden />}
             {copied ? 'Copied!' : 'Copy'}

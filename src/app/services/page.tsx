@@ -9,6 +9,7 @@ import { Benefits } from '@/components/services/benefits';
 import { FaqSection } from '@/components/services/faq-section';
 import { SectionHeader } from '@/components/site/section-header';
 import { CreamPage } from '@/components/site/cream-page';
+import { ElasticEdge } from '@/components/site/elastic-edge';
 
 export const metadata: Metadata = {
     title: 'Services',
@@ -20,7 +21,8 @@ export default function ServicesPage() {
     return (
         <CreamPage>
             <ServicesBanner />
-            <section className='section bg-ink max-[992px]:py-[100px] max-[768px]:py-20 max-[480px]:py-[60px]'>
+            <section className='section relative bg-ink max-[992px]:py-[100px] max-[768px]:py-20 max-[480px]:py-[60px]'>
+                <ElasticEdge color='#141414' behindColor='#fbf1ea' />
                 <div className='container-r'>
                     <SectionHeader
                         white
@@ -44,7 +46,7 @@ export default function ServicesPage() {
                         description='Outcomes from shipped projects.'
                     />
                 </div>
-                <ImpactTicker />
+                <ImpactTicker dark />
             </section>
             <Cta />
         </CreamPage>

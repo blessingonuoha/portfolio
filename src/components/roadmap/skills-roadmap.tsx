@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { SectionTitle } from '@/components/home/section-title';
+import { ElasticEdge } from '@/components/site/elastic-edge';
 import { DESKTOP, MOBILE, ROADMAP_SKILLS, fractionAtWeight, sampleRoad, weightAtFraction } from './roadmap-data';
 import { Sticker } from './stickers';
 
@@ -170,7 +171,9 @@ export function SkillsRoadmap() {
     const markerSize = ((layout.stroke * 2.2) / layout.vw) * 100;
 
     return (
-        <section aria-labelledby='roadmap-title' className='overflow-clip bg-[#fbf1ea] pt-[110px] max-lg:pt-20 max-md:pt-[60px]'>
+        <section aria-labelledby='roadmap-title' className='relative [overflow-x:clip] bg-[#fbf1ea] pt-[110px] max-lg:pt-20 max-md:pt-[60px]'>
+            {/* The cream roadmap is pulled up into the dark Services section above, elastically (see ElasticEdge) */}
+            <ElasticEdge color='#fbf1ea' behindColor='#141414' />
             <noscript>
                 <style>{`.rm-node{opacity:1!important}.rm-pop{opacity:1!important;transform:none!important}.rm-road{stroke-dashoffset:0!important}`}</style>
             </noscript>
